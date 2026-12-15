@@ -45,7 +45,7 @@
       "address": "19th Ave & Bayview Ave",
       "city": "Richmond Hill",
       "region": "York Region",
-      "status": "coming_soon",
+      "status": "now_selling",
       "price_from": "Mid $1.2M",
       "price_to": null,
       "deposit": "TBA",
@@ -58,7 +58,7 @@
       "phase": "Coming Soon",
       "vip_available": true,
       "dify_kb_id": "c9dc9dc4-fa75-423e-b1df-4a4043d2b57c",
-      "lifecycle_stage": 1,
+      "lifecycle_stage": 3,
       "sales_contact": null,
       "sales_email": null,
       "sales_phone": "416-845-3318",
@@ -68,7 +68,10 @@
         "Freehold",
         "Richmond Hill",
         "Royal Pine"
-      ]
+      ],
+      "status_checked": "2026-12-15",
+      "status_note": "The builder's website states 'NOW OPEN Luxury Freehold Townhomes on Traditional Lots' starting from the mid $1.2M's.",
+      "status_source": "royalpinehomes.com"
     },
     {
       "slug": "royal-pine-bayview-heights-20-towns",
@@ -78,7 +81,7 @@
       "address": "19th Ave & Bayview Ave",
       "city": "Richmond Hill",
       "region": "York Region",
-      "status": "coming_soon",
+      "status": "now_selling",
       "price_from": "From the mid $1.2M's",
       "price_to": null,
       "deposit": "$120,000 / 180 days",
@@ -94,7 +97,7 @@
       "phase": "Coming Soon",
       "vip_available": true,
       "dify_kb_id": null,
-      "lifecycle_stage": 1,
+      "lifecycle_stage": 3,
       "sales_contact": null,
       "sales_email": null,
       "sales_phone": null,
@@ -104,7 +107,10 @@
         "Freehold",
         "Richmond Hill",
         "Royal Pine"
-      ]
+      ],
+      "status_checked": "2026-12-15",
+      "status_note": "The builder's official website states that the preview opening and sales for Bayview Heights continue.",
+      "status_source": "royalpinehomes.com"
     },
     {
       "slug": "aura-towns",
@@ -114,7 +120,7 @@
       "address": "Lakeshore Rd. E",
       "city": "Mississauga (Between Cawthra Rd. + Dixie Rd.)",
       "region": "GTA",
-      "status": "coming_soon",
+      "status": "now_selling",
       "price_from": "From High $500s",
       "price_to": null,
       "deposit": "TBA",
@@ -127,7 +133,7 @@
       "phase": "Coming Soon",
       "vip_available": true,
       "dify_kb_id": "0dd32b8f-42fc-4b52-a170-360df2f6132b",
-      "lifecycle_stage": 1,
+      "lifecycle_stage": 3,
       "sales_contact": null,
       "sales_email": null,
       "sales_phone": null,
@@ -135,7 +141,10 @@
       "tags": [
         "Caivan",
         "Mississauga (Between Cawthra Rd. + Dixie Rd.)"
-      ]
+      ],
+      "status_checked": "2026-12-15",
+      "status_note": "The builder's website and project details state that Phase 1 & 2 are sold out and Phase 3 is launching/now booking pre-launch appointments.",
+      "status_source": "caivan.com"
     },
     {
       "slug": "bellaro-at-palmetto",
@@ -145,7 +154,7 @@
       "address": "Grandview Street North & Britannia Avenue East",
       "city": "Oshawa",
       "region": "GTA",
-      "status": "coming_soon",
+      "status": "now_selling",
       "price_from": "$599,900",
       "price_to": "$739,900",
       "deposit": "$50,000",
@@ -169,7 +178,7 @@
       "phase": "Coming Soon",
       "vip_available": true,
       "dify_kb_id": "d6bac1be-d917-4bbd-98c9-30d8c8bc84a3",
-      "lifecycle_stage": 1,
+      "lifecycle_stage": 3,
       "sales_contact": null,
       "sales_email": null,
       "sales_phone": null,
@@ -177,7 +186,10 @@
       "tags": [
         "null",
         "GTA"
-      ]
+      ],
+      "status_checked": "2026-12-15",
+      "status_note": "Treasure Hill held the Bellaro grand opening in June 2026 and the project is currently selling homes.",
+      "status_source": "bellarotownhomes.com"
     },
     {
       "slug": "cachet-day-event",
@@ -187,7 +199,7 @@
       "address": "Multiple New Home Centres",
       "city": "Hamilton, Brantford, Stratford, Woodstock & Erin",
       "region": "Southwestern Ontario",
-      "status": "now_selling",
+      "status": "event_ended",
       "price_from": "$481,407*",
       "price_to": null,
       "deposit": "Contact Ruchi for details",
@@ -218,7 +230,10 @@
         "Woodstock",
         "Erin",
         "Limited-Time Event"
-      ]
+      ],
+      "status_checked": "2026-12-15",
+      "status_note": "The event date (2026-07-11) has passed.",
+      "status_source": "project date on the website"
     },
     {
       "slug": "five-oaks",
