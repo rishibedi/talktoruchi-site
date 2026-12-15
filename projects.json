@@ -154,7 +154,7 @@
       "address": "Grandview Street North & Britannia Avenue East",
       "city": "Oshawa",
       "region": "GTA",
-      "status": "now_selling",
+      "status": "coming_soon",
       "price_from": "$599,900",
       "price_to": "$739,900",
       "deposit": "$50,000",
@@ -178,7 +178,7 @@
       "phase": "Coming Soon",
       "vip_available": true,
       "dify_kb_id": "d6bac1be-d917-4bbd-98c9-30d8c8bc84a3",
-      "lifecycle_stage": 3,
+      "lifecycle_stage": 1,
       "sales_contact": null,
       "sales_email": null,
       "sales_phone": null,
@@ -188,8 +188,8 @@
         "GTA"
       ],
       "status_checked": "2026-12-15",
-      "status_note": "Treasure Hill held the Bellaro grand opening in June 2026 and the project is currently selling homes.",
-      "status_source": "bellarotownhomes.com"
+      "status_note": "Builder's own Bellaro page still says Coming Soon; an earlier automatic change to Now selling was based on a non-builder site and was undone.",
+      "status_source": "treasurehill.com"
     },
     {
       "slug": "cachet-day-event",
