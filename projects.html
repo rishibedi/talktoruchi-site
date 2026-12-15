@@ -173,6 +173,11 @@
     border: 1px solid rgba(74,85,104,0.3);
   }
   .status-badge.sold_out::before { background: var(--slate); }
+  .status-badge.pre_release {
+    background: rgba(52,152,219,0.12); color: #2E86C1;
+    border: 1px solid rgba(52,152,219,0.3);
+  }
+  .status-badge.pre_release::before { background: #2E86C1; }
 
   .vip-tag {
     font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
@@ -564,6 +569,7 @@
 <div class="filters-wrap">
   <button class="filter-btn active" data-filter="all">All Projects</button>
   <button class="filter-btn" data-filter="now_selling">Now Selling</button>
+  <button class="filter-btn" data-filter="pre_release">Pre-release</button>
   <button class="filter-btn" data-filter="coming_soon">Coming Soon</button>
   <button class="filter-btn" data-filter="sold_out">Sold Out</button>
   <span class="filter-count" id="filterCount"></span>
@@ -603,7 +609,7 @@
 <script>
 // ── DATA & STATE ──────────────────────────────────────────────
 const LIFECYCLE_STAGES = ['Coming Soon','VIP Preview','Now Selling','Selling Out','Sold Out'];
-const STATUS_LABELS = { now_selling:'Now Selling', coming_soon:'Coming Soon', sold_out:'Sold Out' };
+const STATUS_LABELS = { pre_release:'Pre-release', now_selling:'Now Selling', coming_soon:'Coming Soon', sold_out:'Sold Out' };
 const WHATSAPP_NUM = '14169103726';
 const DIFY_API_KEY  = 'app-BlUvrHLWXUIs95eERdRGwLp5';
 const DIFY_API_BASE = 'https://dify.talktoruchi.ca/v1';
