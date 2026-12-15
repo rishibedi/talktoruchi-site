@@ -695,6 +695,21 @@ function renderGrid(projects) {
   grid.querySelectorAll('.project-card').forEach(c => obs.observe(c));
 }
 
+// ── MISSING DETAILS ───────────────────────────────────────────
+// Placeholder or empty values show as "Contact for details" instead of TBA, blank or "null".
+const MISSING_TEXT = 'Contact for details';
+const BLANK_VALUES = ['', 'tba', 'tbd', 'null', 'undefined', 'n/a', 'contact ruchi for details', 'contact for details'];
+function has(v) { return v !== null && v !== undefined && !BLANK_VALUES.includes(String(v).trim().toLowerCase()); }
+function show(v) { return has(v) ? v : MISSING_TEXT; }
+function sqftText(p) {
+  if (!p.sqft_from) return MISSING_TEXT;
+  return p.sqft_from.toLocaleString() + (p.sqft_to && p.sqft_to !== p.sqft_from ? '–' + p.sqft_to.toLocaleString() : '') + ' sq ft';
+}
+function locationText(p) {
+  const parts = [p.address, p.city].filter(x => has(x) && !['gta'].includes(String(x).trim().toLowerCase()));
+  return parts.length ? parts.join(', ') : 'GTA';
+}
+
 // ── BUILD CARD ────────────────────────────────────────────────
 function buildCard(p) {
   const card = document.createElement('div');
@@ -702,11 +717,9 @@ function buildCard(p) {
   card.dataset.status = p.status;
   card.dataset.slug = p.slug;
 
-  const priceDisplay = p.price_from || 'TBA';
-  const sqftDisplay = p.sqft_from
-    ? p.sqft_from.toLocaleString() + (p.sqft_to ? '–' + p.sqft_to.toLocaleString() : '') + ' sq ft'
-    : 'TBA';
-  const depositDisplay = p.deposit || 'TBA';
+  const priceDisplay = show(p.price_from);
+  const sqftDisplay = sqftText(p);
+  const depositDisplay = show(p.deposit);
   const lifecycleStage = p.lifecycle_stage || 1;
 
   card.innerHTML = `
@@ -715,10 +728,10 @@ function buildCard(p) {
       ${p.vip_available ? '<span class="vip-tag">VIP Access</span>' : ''}
     </div>
     <div class="card-body">
-      <div class="card-builder">${p.builder}</div>
+      <div class="card-builder">${has(p.builder) ? p.builder : ''}</div>
       <div class="card-name">${p.name}</div>
-      <div class="card-subtitle">${p.subtitle}</div>
-      <div class="card-location">${p.address}, ${p.city}</div>
+      <div class="card-subtitle">${has(p.subtitle) ? p.subtitle : 'New Development'}</div>
+      <div class="card-location">${locationText(p)}</div>
       <div class="card-specs">
         <div class="spec-item">
           <div class="spec-label">Starting From</div>
@@ -734,7 +747,7 @@ function buildCard(p) {
         </div>
         <div class="spec-item">
           <div class="spec-label">Bedrooms</div>
-          <div class="spec-value">${p.bedrooms || 'TBA'}</div>
+          <div class="spec-value">${show(p.bedrooms)}</div>
         </div>
       </div>
       ${p.incentives && p.incentives.length ? `
@@ -1040,21 +1053,21 @@ function buildPanelBody(p, showForm) {
     <div class="panel-specs">
       <div>
         <div class="panel-spec-label">Price From</div>
-        <div class="panel-spec-value gold">${p.price_from || 'TBA'}</div>
+        <div class="panel-spec-value gold">${show(p.price_from)}</div>
       </div>
       <div>
         <div class="panel-spec-label">Total Deposit</div>
-        <div class="panel-spec-value">${p.deposit || 'TBA'}</div>
+        <div class="panel-spec-value">${show(p.deposit)}</div>
       </div>
       <div>
         <div class="panel-spec-label">Size Range</div>
-        <div class="panel-spec-value">${p.sqft_from ? p.sqft_from.toLocaleString() + '–' + p.sqft_to.toLocaleString() + ' sq ft' : 'TBA'}</div>
+        <div class="panel-spec-value">${sqftText(p)}</div>
       </div>
       <div>
         <div class="panel-spec-label">Location</div>
-        <div class="panel-spec-value">${p.city}</div>
+        <div class="panel-spec-value">${show(p.city)}</div>
       </div>
-      ${p.deposit_note ? `
+      ${has(p.deposit_note) ? `
       <div style="grid-column:1/-1">
         <div class="panel-spec-label">Deposit Schedule</div>
         <div class="panel-spec-value" style="font-size:13px">${p.deposit_note}</div>
