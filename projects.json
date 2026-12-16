@@ -243,7 +243,7 @@
       "address": "1303 Dundas Street West",
       "city": "Oakville",
       "region": "Halton Region",
-      "status": "coming_soon",
+      "status": "now_selling",
       "price_from": "$799,106*",
       "price_to": "$2,257,990*",
       "deposit": "Contact Ruchi for details",
@@ -261,7 +261,7 @@
       "phase": "Grand Opening — Oct 24–25, 2026",
       "vip_available": true,
       "dify_kb_id": "99885742-cc14-4378-aea9-e78322a744b2",
-      "lifecycle_stage": 2,
+      "lifecycle_stage": 3,
       "sales_contact": "Ruchi Bedi",
       "sales_email": "ruchi@ruchibedi.com",
       "sales_phone": "416-910-3726",
@@ -273,7 +273,10 @@
         "Detached",
         "Freehold",
         "Pre-Construction"
-      ]
+      ],
+      "status_checked": "2026-12-15",
+      "status_note": "Grand opening was Oct 24-25, 2026 and homes are listed for sale; set to Now selling on Rishi's word.",
+      "status_source": "Rishi"
     },
     {
       "slug": "rosemont-grove",
