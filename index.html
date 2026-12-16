@@ -1224,6 +1224,7 @@ footer {
       <div class="section-label">Featured Projects</div>
       <h2>VIP Access to<br><em>New Construction</em> GTA</h2>
     </div>
+    <div id="featured-projects">
     <div class="project-card">
       <div>
         <div class="project-tag">PRE-CONSTRUCTION · BRAMPTON</div>
@@ -1253,6 +1254,7 @@ footer {
           <a href="/projects" class="btn-primary" style="font-size: 13px; padding: 10px 20px;">Get VIP Access</a>
         </div>
       </div>
+    </div>
     </div>
   </div>
   <div style="text-align:center; margin-top: 40px;">
@@ -1440,6 +1442,53 @@ document.querySelectorAll('.spec-card, .area-pill, .review-card, .project-card')
   el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
   observer.observe(el);
 });
+
+// Featured projects: built from projects.json so every approved project shows here.
+// The two cards typed into the page stay as they are if the list can't be loaded.
+(function () {
+  const box = document.getElementById('featured-projects');
+  if (!box) return;
+  const LIMIT = 6;
+  const RANK = { now_selling: 0, coming_soon: 1, pre_release: 2 };
+  const LABEL = { now_selling: 'NOW SELLING', coming_soon: 'COMING SOON', pre_release: 'PRE-RELEASE' };
+  const has = v => v !== null && v !== undefined && !['', 'null', 'tba', 'n/a', 'none'].includes(String(v).trim().toLowerCase());
+  const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const num = n => Number(n).toLocaleString('en-CA');
+  const sqft = p => has(p.sqft_from) && has(p.sqft_to) && Number(p.sqft_from) && Number(p.sqft_to)
+    ? num(p.sqft_from) + '–' + num(p.sqft_to) + ' sq ft'
+    : (has(p.sqft_from) && Number(p.sqft_from) ? 'From ' + num(p.sqft_from) + ' sq ft' : '');
+  const card = p => {
+    const city = has(p.city) ? String(p.city).split('(')[0].trim() : '';
+    const tag = [LABEL[p.status], city.toUpperCase()].filter(Boolean).join(' · ');
+    const where = [p.address, city].filter(x => has(x) && String(x).trim().toLowerCase() !== 'gta').join(', ');
+    const details = [p.builder, where, sqft(p)].filter(has).join(' · ');
+    const price = has(p.price_from) ? (/^\$\s?\d/.test(String(p.price_from).trim()) ? 'From ' + p.price_from : p.price_from) : 'Contact for details';
+    const sub = [p.subtitle, has(p.deposit) && !/contact/i.test(String(p.deposit)) ? 'Deposit ' + p.deposit : ''].filter(has).join(' · ');
+    const badge = p.vip_available === false ? '✦ JOIN VIP LIST' : '✦ VIP ACCESS AVAILABLE';
+    const cta = p.status === 'now_selling' ? 'Get VIP Details' : 'Get VIP Access';
+    return '<div class="project-card"><div>' +
+      '<div class="project-tag">' + esc(tag) + '</div>' +
+      '<div class="project-name">' + esc(p.name) + '</div>' +
+      (details ? '<div class="project-details">' + esc(details) + '</div>' : '') +
+      '<div class="project-badge">' + badge + '</div></div>' +
+      '<div class="project-price"><div class="project-price-num">' + esc(price) + '</div>' +
+      (sub ? '<div class="project-price-lbl">' + esc(sub) + '</div>' : '') +
+      '<div style="margin-top: 12px;"><a href="/projects" class="btn-primary" style="font-size: 13px; padding: 10px 20px;">' + cta + '</a></div>' +
+      '</div></div>';
+  };
+  fetch('/projects.json', { cache: 'no-cache' })
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(data => {
+      const list = (data.projects || [])
+        .filter(p => p && has(p.name) && p.status in RANK)
+        .map((p, i) => ({ p, i }))
+        .sort((a, b) => RANK[a.p.status] - RANK[b.p.status] || a.i - b.i)
+        .slice(0, LIMIT)
+        .map(x => x.p);
+      if (list.length) box.innerHTML = list.map(card).join('');
+    })
+    .catch(() => {});
+})();
 
 // Chat widget send button
 document.querySelector('.cwd-send').addEventListener('click', () => {
