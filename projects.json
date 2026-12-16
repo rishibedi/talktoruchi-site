@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "projects": [
     {
       "slug": "reva-westfield",
@@ -120,7 +120,7 @@
       "address": "Lakeshore Rd. E",
       "city": "Mississauga (Between Cawthra Rd. + Dixie Rd.)",
       "region": "GTA",
-      "status": "now_selling",
+      "status": "sold_out",
       "price_from": "From High $500s",
       "price_to": null,
       "deposit": "TBA",
@@ -133,7 +133,7 @@
       "phase": "Coming Soon",
       "vip_available": true,
       "dify_kb_id": "0dd32b8f-42fc-4b52-a170-360df2f6132b",
-      "lifecycle_stage": 3,
+      "lifecycle_stage": 5,
       "sales_contact": null,
       "sales_email": null,
       "sales_phone": null,
@@ -142,8 +142,8 @@
         "Caivan",
         "Mississauga (Between Cawthra Rd. + Dixie Rd.)"
       ],
-      "status_checked": "2026-12-15",
-      "status_note": "The builder's website and project details state that Phase 1 & 2 are sold out and Phase 3 is launching/now booking pre-launch appointments.",
+      "status_checked": "2026-12-16",
+      "status_note": "The builder's official website states that Aura towns are Sold Out as of August 2026.",
       "status_source": "caivan.com"
     },
     {
