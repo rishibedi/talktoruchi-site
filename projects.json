@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "projects": [
     {
       "slug": "reva-westfield",
@@ -314,6 +314,40 @@
         "Brampton",
         "Pre-Construction"
       ]
+    },
+    {
+      "slug": "8-temple-condos",
+      "name": "8 Temple Condos",
+      "subtitle": "Condo",
+      "builder": "Curated Properties",
+      "address": "8 Temple Ave, Toronto, ON M6K 1C8",
+      "city": "Liberty Village",
+      "region": "GTA",
+      "status": "now_selling",
+      "price_from": "589900",
+      "price_to": "1199900",
+      "deposit": "TBA",
+      "deposit_note": null,
+      "sqft_from": 477,
+      "sqft_to": 1074,
+      "bedrooms": "1 - 3",
+      "incentives": [],
+      "common_fees_from": null,
+      "phase": "Occupancy 2029",
+      "vip_available": true,
+      "dify_kb_id": "235328a4-ca90-4637-a4d5-165b883c9e0f",
+      "lifecycle_stage": 3,
+      "sales_contact": "Ruchi Bedi",
+      "sales_email": "ruchi@ruchibedi.com",
+      "sales_phone": "416-910-3726",
+      "office_hours": "Contact Ruchi directly to book",
+      "tags": [
+        "Curated Properties",
+        "Liberty Village"
+      ],
+      "status_checked": "2026-12-17",
+      "status_note": "Found online when approved in Slack; confirm with the builder.",
+      "status_source": "livabl.com"
     }
   ]
 }
