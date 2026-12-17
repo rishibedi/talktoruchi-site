@@ -656,7 +656,7 @@ async function loadProjects() {
   try {
     const res = await fetch('/projects.json');
     const data = await res.json();
-    allProjects = data.projects.filter(inArea);
+    allProjects = data.projects.filter(inArea).reverse(); // newest upload first
     const q = new URLSearchParams(location.search).get('city');
     const hit = AREA_CITIES.find(c => c.toLowerCase() === (q || '').toLowerCase());
     if (hit) { filters.city = hit; setActive('city', hit); }

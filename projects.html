@@ -636,7 +636,7 @@ async function loadProjects() {
   try {
     const res = await fetch('/projects.json');
     const data = await res.json();
-    allProjects = data.projects;
+    allProjects = data.projects.slice().reverse(); // newest upload first
     renderGrid(allProjects);
   } catch(e) {
     // Fallback: inline data for local testing

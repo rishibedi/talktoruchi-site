@@ -1482,7 +1482,7 @@ document.querySelectorAll('.spec-card, .area-pill, .review-card, .project-card')
       const list = (data.projects || [])
         .filter(p => p && has(p.name) && p.status in RANK)
         .map((p, i) => ({ p, i }))
-        .sort((a, b) => RANK[a.p.status] - RANK[b.p.status] || a.i - b.i)
+        .sort((a, b) => b.i - a.i) // newest upload first
         .slice(0, LIMIT)
         .map(x => x.p);
       if (list.length) box.innerHTML = list.map(card).join('');
