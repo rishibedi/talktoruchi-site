@@ -416,6 +416,40 @@
       "status_checked": "2026-12-17",
       "status_note": "Found online when approved in Slack; confirm with the builder.",
       "status_source": "condos.ca"
+    },
+    {
+      "slug": "101-spadina-condos",
+      "name": "101 Spadina Condos",
+      "subtitle": "Condo",
+      "builder": "Devron Developments",
+      "address": "101 Spadina Avenue, Toronto, ON M5V 2K2",
+      "city": "Downtown Toronto",
+      "region": "GTA",
+      "status": "now_selling",
+      "price_from": "$546,018",
+      "price_to": "$1,473,000",
+      "deposit": "15%",
+      "deposit_note": null,
+      "sqft_from": 441,
+      "sqft_to": 981,
+      "bedrooms": "1 - 3",
+      "incentives": [],
+      "common_fees_from": null,
+      "phase": "Occupancy 2030",
+      "vip_available": true,
+      "dify_kb_id": "055ffe34-a3c0-4f1f-a08b-71c3722334b1",
+      "lifecycle_stage": 3,
+      "sales_contact": "Ruchi Bedi",
+      "sales_email": "ruchi@ruchibedi.com",
+      "sales_phone": "416-910-3726",
+      "office_hours": "Contact Ruchi directly to book",
+      "tags": [
+        "Devron Developments",
+        "Downtown Toronto"
+      ],
+      "status_checked": "2026-12-17",
+      "status_note": "Found online when approved in Slack; confirm with the builder.",
+      "status_source": "livabl.com"
     }
   ]
 }
