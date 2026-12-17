@@ -450,6 +450,37 @@
       "status_checked": "2026-12-17",
       "status_note": "Found online when approved in Slack; confirm with the builder.",
       "status_source": "livabl.com"
+    },
+    {
+      "slug": "south-cornell-townhomes",
+      "name": "South Cornell Townhomes",
+      "subtitle": "New Development",
+      "builder": "Lindvest Properties (Cornell Buroak) Limited",
+      "address": "Hwy 7 &amp; Bur Oak Ave, Markham",
+      "city": "ON",
+      "region": "GTA",
+      "status": "coming_soon",
+      "price_from": "$799,900",
+      "price_to": "$1,009,900",
+      "deposit": "$30,000 initial deposit, $30,000 in 30 days, $30,000 in 90 days, $30,000 in 120 days ($120,000 total)",
+      "deposit_note": null,
+      "sqft_from": null,
+      "sqft_to": null,
+      "bedrooms": "TBA",
+      "incentives": [],
+      "common_fees_from": null,
+      "phase": "Coming Soon",
+      "vip_available": true,
+      "dify_kb_id": "4d01ef46-6fc4-40d7-9f0f-c9d5488ee2cd",
+      "lifecycle_stage": 1,
+      "sales_contact": "Ruchi Bedi",
+      "sales_email": "ruchi@ruchibedi.com",
+      "sales_phone": "416-910-3726",
+      "office_hours": "TBA",
+      "tags": [
+        "Lindvest Properties (Cornell Buroak) Limited",
+        "ON"
+      ]
     }
   ]
 }
