@@ -456,8 +456,8 @@
       "name": "South Cornell Townhomes",
       "subtitle": "New Development",
       "builder": "Lindvest Properties (Cornell Buroak) Limited",
-      "address": "Hwy 7 &amp; Bur Oak Ave, Markham",
-      "city": "ON",
+      "address": "Hwy 7 & Bur Oak Ave",
+      "city": "Markham",
       "region": "GTA",
       "status": "coming_soon",
       "price_from": "$799,900",
@@ -479,7 +479,7 @@
       "office_hours": "TBA",
       "tags": [
         "Lindvest Properties (Cornell Buroak) Limited",
-        "ON"
+        "Markham"
       ]
     }
   ]
