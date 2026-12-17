@@ -382,6 +382,40 @@
       "status_checked": "2026-12-17",
       "status_note": "Found online when approved in Slack; confirm with the builder.",
       "status_source": "livabl.com"
+    },
+    {
+      "slug": "2-post-road-condos",
+      "name": "2 Post Road Condos",
+      "subtitle": "condo",
+      "builder": "North Drive",
+      "address": "2 Post Rd, North York",
+      "city": "North York",
+      "region": "GTA",
+      "status": "now_selling",
+      "price_from": "TBA",
+      "price_to": null,
+      "deposit": "TBA",
+      "deposit_note": null,
+      "sqft_from": 1456,
+      "sqft_to": 3241,
+      "bedrooms": "TBA",
+      "incentives": [],
+      "common_fees_from": null,
+      "phase": "Occupancy 2028",
+      "vip_available": true,
+      "dify_kb_id": "0f006d5d-e116-4ff9-b4aa-bdeb7da70516",
+      "lifecycle_stage": 3,
+      "sales_contact": "Ruchi Bedi",
+      "sales_email": "ruchi@ruchibedi.com",
+      "sales_phone": "416-910-3726",
+      "office_hours": "Contact Ruchi directly to book",
+      "tags": [
+        "North Drive",
+        "North York"
+      ],
+      "status_checked": "2026-12-17",
+      "status_note": "Found online when approved in Slack; confirm with the builder.",
+      "status_source": "condos.ca"
     }
   ]
 }
