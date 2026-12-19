@@ -3,8 +3,8 @@
 // the response is 2xx AND the JSON body contains {"ok": true}. Anything else shows
 // an error and fires NO analytics event.
 window.FIRST_HOME_CONFIG = {
-  // TODO: paste the n8n webhook URL for the First Home workflow (leave blank until it exists).
-  webhookUrl: "",
+  // n8n WF10 production webhook (First Home leads to Follow Up Boss).
+  webhookUrl: "https://automation.talktoruchi.ca/webhook/first-home-lead",
 
   // TODO: optional. GA4 measurement ID (e.g. "G-XXXXXXXXXX"). Blank = no analytics script is loaded.
   gaMeasurementId: "",
