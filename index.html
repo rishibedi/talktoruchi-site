@@ -362,6 +362,18 @@ footer a{color:#dfe2fb}
 .sheet p#gateP{color:#c3c7e4;line-height:1.55;margin:0 0 18px}
 .sheet .fgrid{margin-bottom:14px}
 @media (max-width:560px){.sheet .fgrid{grid-template-columns:1fr}}
+
+.pill{display:inline-flex;align-items:center;gap:10px;margin-bottom:14px;padding:8px 14px;border-radius:999px;background:rgba(169,139,255,.16);border:1px solid rgba(169,139,255,.4);font-size:13px;color:#ece6ff;text-decoration:none;backdrop-filter:blur(10px)}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--violet);flex:none;animation:ping 2s infinite}
+.res .exact{margin-top:20px;width:100%}
+.plans{display:flex;align-items:center;gap:14px;margin:0 0 16px;padding:12px 14px;border-radius:16px;border:1px dashed #c9bfa9;text-decoration:none;color:var(--ink);background:#fbf8f2;font-size:13px;line-height:1.4;transition:border-color .3s,background .3s}
+.plans:hover{border-color:var(--goldInk);background:#fff}
+.plans b{display:block;font-size:14px}
+.plans span:nth-child(2){flex:1;color:#5a5f78}
+.plans .bp{width:58px;height:44px;border-radius:8px;flex:none;background:#1b2a7a;position:relative;overflow:hidden;filter:blur(1.2px)}
+.plans .bp::before{content:"";position:absolute;inset:6px;border:1.5px solid #7fe3ff;border-radius:2px;box-shadow:inset 18px 0 0 -16px #7fe3ff,inset 0 -14px 0 -12px #7fe3ff}
+.plans .bp::after{content:"";position:absolute;left:24px;top:6px;bottom:6px;width:1.5px;background:#7fe3ff;box-shadow:12px 10px 0 0 #7fe3ff}
+@media (max-width:700px){.pill{font-size:12px;padding:7px 12px}}
 </style>
 </head>
 <body>
@@ -383,6 +395,7 @@ footer a{color:#dfe2fb}
     <canvas id="scene" role="img" aria-label="At dusk, a lit new home is drawn in gold and changes from detached to semi-detached, bungalow, townhome and condo"></canvas>
     <div class="vignette" aria-hidden="true"></div>
     <div class="copy" id="copy">
+      <a class="pill" href="#relief" id="heroPill"><i></i><span id="heroClock">All-buyer HST relief: sign by March 31, 2027</span></a>
       <div class="kick">First-time buyers · New homes · Greater Toronto Area</div>
       <h1 id="heroH" class="serif">One day, you’ll call <em>this</em> home.</h1>
       <p class="sub serif" id="heroSub">Let’s turn your first-home plans into a real address.</p>
@@ -401,7 +414,7 @@ footer a{color:#dfe2fb}
         <div class="gn">Ruchi Bedi</div>
         <div class="gt">Broker · Royal LePage Signature Realty</div>
         <div class="gr"><span aria-hidden="true">★</span> 4.99 · 25+ verified reviews</div>
-        <div class="ga"><a href="tel:+14169103726" aria-label="Call Ruchi at 416-910-3726">Call now</a><a href="#plan" data-intent="consult">Book a free consult</a></div>
+        <div class="ga"><a href="tel:+14169103726" aria-label="Call Ruchi at 416-910-3726">Call</a><a href="sms:+14169103726?&body=Hi%20Ruchi%2C%20I%20found%20your%20First%20Home%20GTA%20page%20and%20have%20a%20question." aria-label="Text Ruchi at 416-910-3726">Text</a><a href="#plan" data-intent="consult">Book a free consult</a></div>
       </div>
     </aside>
     <div class="cap" id="cap" style="opacity:0" aria-live="polite">
@@ -420,7 +433,7 @@ footer a{color:#dfe2fb}
   <div class="wrap">
     <div class="kick dk reveal">New home discovery · GTA West</div>
     <h2 id="homesH" class="serif reveal">Find the place <em>you’ll call home.</em></h2>
-    <p class="intro reveal">New-home projects Ruchi is working with across Brampton, Mississauga, Oakville, Burlington and Milton. Floor plans, deposit structures and incentives are shared with registered buyers.</p>
+    <p class="intro reveal">New-home projects Ruchi is working with across Brampton, Mississauga, Oakville, Burlington and Milton. Floor plans, price lists and incentives come straight from Ruchi.</p>
     <div class="filters" id="filters">
       <div class="tabs" role="group" aria-label="City" id="tabs"></div>
       <div class="fsel">
@@ -479,7 +492,7 @@ footer a{color:#dfe2fb}
           <div><b>16+ yrs</b><span>overall work experience</span></div>
         </div>
         <div class="rrow reveal"><a class="btn dark" href="#plan" data-intent="consult">Book a Free Consultation with Ruchi</a></div>
-        <div class="contact reveal"><a href="tel:+14169103726">416-910-3726</a> · <a href="mailto:ruchi@ruchibedi.com">ruchi@ruchibedi.com</a></div>
+        <div class="contact reveal">Call or text <a href="tel:+14169103726">416-910-3726</a> · <a href="sms:+14169103726?&body=Hi%20Ruchi%2C%20I%20found%20your%20First%20Home%20GTA%20page%20and%20have%20a%20question.">Send a text</a> · <a href="mailto:ruchi@ruchibedi.com">ruchi@ruchibedi.com</a></div>
         <div class="video" id="video"></div>
       </div>
     </div>
@@ -539,12 +552,11 @@ footer a{color:#dfe2fb}
           <div class="res" id="res">
             <div class="kick dk">Estimated HST relief</div>
             <div class="tot" id="tot">$•••,•••</div>
-            <div class="totl" id="totl">Unlock to see your number and how each program applies.</div>
-            <div class="meter" aria-hidden="true"><i class="mf" id="mF"></i><i class="mo" id="mO"></i></div>
+            <div class="totl" id="totl">Unlock to see your likely range and which programs apply.</div>
             <div class="rows" id="rows"></div>
-            <div class="net"><span>HST at 13%</span><b id="hst"></b></div>
-            <div class="net"><span>HST still payable after relief</span><b id="left"></b></div>
-            <div class="lock" id="estLock"><div><div class="kick">Free · about 20 seconds</div><b>Unlock your personal estimate</b><p>See your number, which programs apply, and what’s still payable.</p><button class="btn gold" type="button" data-unlock="estimate">Unlock my estimate</button></div></div>
+            <div class="net"><span>Your exact amount</span><b id="left"></b></div>
+            <a class="btn dark exact" href="#plan" data-intent="consult">Get my exact number from Ruchi</a>
+            <div class="lock" id="estLock"><div><div class="kick">Free · about 20 seconds</div><b>Unlock your personal estimate</b><p>See your likely range and which programs apply. Ruchi confirms your exact amount.</p><button class="btn gold" type="button" data-unlock="estimate">Unlock my estimate</button></div></div>
           </div>
           <p class="disc-note">Illustrative only, not tax or legal advice. Assumes a new home from a builder as your primary residence. Confirm with your lawyer before you sign. Sources: <a href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/gst-hst-rebates/first-time-home-buyers-gst-hst-rebate.html" rel="noopener">CRA</a> · <a href="https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/notice346/ontario-enhanced-new-housing-rebate.html" rel="noopener">CRA Notice 346</a> · <a href="https://www.ontario.ca/page/ontario-new-home-affordability-payment" rel="noopener">Ontario</a>.</p>
         </div>
@@ -667,13 +679,15 @@ footer a{color:#dfe2fb}
   </div>
 </div>
 
-<div class="mbar" id="mbar"><a class="btn primary" href="#homes">Find homes</a><a class="btn ghost" href="tel:+14169103726">Call Ruchi</a></div>
+<div class="mbar" id="mbar"><a class="btn primary" href="#homes">Find homes</a><a class="btn ghost" href="sms:+14169103726?&body=Hi%20Ruchi%2C%20I%20found%20your%20First%20Home%20GTA%20page%20and%20have%20a%20question.">Text Ruchi</a></div>
 
 <script>
 /* ===== config ===== */
 const WEBHOOK_URL = 'https://automation.talktoruchi.ca/webhook/first-home-lead';
 const VIDEO_URL = '';   /* Ruchi's intro video: the section appears only once this is set */
 const CONSENT_VERSION = 'fh-v2-2026-12-19';
+const GA_ID = '';       /* GA4 measurement ID, e.g. G-XXXXXXX: leave empty to load no analytics */
+if (GA_ID) { const g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID; document.head.appendChild(g); window.dataLayer = window.dataLayer || []; window.gtag = function(){ dataLayer.push(arguments); }; gtag('js', new Date()); gtag('config', GA_ID); }
 
 (() => {
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -915,8 +929,8 @@ function setLead(l) { lead = l; try { localStorage.setItem(LS, JSON.stringify(l)
 const gate = $('#gate'), gf = $('#gf');
 let gateCtx = null, lastFocus = null;
 const GATE_COPY = {
-  estimate: ['Unlock your personal estimate', 'Tell us who to send it to. You’ll see it right away, and Ruchi can walk you through it.'],
-  project: p => [`Unlock ${p} details`, 'Sizes, deposit structure and current incentives, as listed. Ruchi can also check availability for you.'],
+  estimate: ['Unlock your personal estimate', 'See your likely range right away. Ruchi confirms your exact amount with you.'],
+  project: p => [`Unlock ${p} details`, 'See sizes and bedrooms now. Ruchi shares floor plans, deposits and current incentives with you directly.'],
 };
 function openGate(ctx) {
   gateCtx = ctx; lastFocus = document.activeElement;
@@ -943,7 +957,7 @@ gf.addEventListener('submit', async e => {
   const prev = lead; lead = { name, email };
   try {
     await send(basePayload({ email_consent: gf.elements.consent_email.checked, sms_consent: false, project: gateCtx && gateCtx.project || '',
-      message: `Unlocked ${what} on the First Home GTA page.` + (gateCtx && gateCtx.type === 'estimate' ? ` Estimator inputs: ${money(S.price)}, first-time ${S.ftb}, agreement window ${S.when}, primary residence ${S.prim}.` : '') }));
+      message: `Unlocked ${what} on the First Home GTA page.` + (gateCtx && gateCtx.type === 'estimate' ? ` Estimator inputs: ${money(S.price)}, first-time ${S.ftb}, agreement window ${S.when}, primary residence ${S.prim}. Internal estimate (not shown to the buyer): ${money(calc().total)}; buyer sees the range ${relRange(calc().total)}.` : '') }));
     setLead({ name, email }); closeGate();
     if (typeof gtag === 'function') gtag('event', 'generate_lead', { form: 'unlock', what });
     if (gateCtx && gateCtx.type === 'estimate') $('#res').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
@@ -955,6 +969,7 @@ document.addEventListener('click', e => { const u = e.target.closest('[data-unlo
 
 /* ============ relief ============ */
 const days = Math.ceil((new Date('2027-03-31T23:59:59-04:00') - new Date()) / 864e5);
+if (days > 0) $('#heroClock').textContent = `${days} days left to sign for the all-buyer HST relief`; else $('#heroPill').remove();
 $('#clockTxt').textContent = days > 0 ? `All-buyer relief needs an agreement signed by March 31, 2027: ${days} days from today.` : 'The all-buyer relief closed to new agreements on March 31, 2027. First-time buyer rebates continue to the end of 2030.';
 const big = $('#big'); let counted = false;
 new IntersectionObserver(es => es.forEach(en => {
@@ -988,24 +1003,26 @@ let shownTotal = 0, raf;
 function renderEst() {
   const c = calc(); $('#priceOut').textContent = money(c.p);
   const res = $('#res'); res.classList.toggle('locked', !lead);
-  if (!lead) { $('#tot').textContent = '$•••,•••'; $('#rows').innerHTML = ['Federal first-time buyer rebate','Ontario top-up on the 5%','Ontario rebate on the 8%'].map(t => `<div class="row"><span class="st off" aria-hidden="true">–</span><div><b>${t}</b><small>Unlock to see if this applies to you.</small></div><span class="v">$••,•••</span></div>`).join(''); $('#hst').textContent = money(c.hst); $('#left').textContent = '$••,•••'; $('#mF').style.width = '30%'; $('#mO').style.width = '45%'; $('#pvRelief').innerHTML = ''; return; }
-  const whyF = !c.prim ? 'Needs to be your primary residence.' : S.ftb !== 'yes' ? 'For first-time buyers only.' : S.when === 'd' ? 'Agreements from 2031 are outside the window.' : 'Not available at $1.5M or more.';
-  const whyE = !c.prim ? 'Needs to be your primary residence.' : S.when !== 'b' ? 'Only for agreements signed April 1, 2026 to March 31, 2027.' : 'Not available at $1.85M or more.';
-  const rows = [
-    { on: c.fedFTB > 0, t:'Federal first-time buyer rebate', v:c.fedFTB, d: c.fedFTB > 0 ? (c.p > 1e6 ? 'Phased at this price: full at $1M, nothing at $1.5M.' : 'All of the federal 5%.') : whyF },
-    { on: c.onhap > 0, t:'Ontario top-up on the 5% (ONHAP)', v:c.onhap, d: c.enhrOk ? (c.onhap > 0 ? (c.fedFTB > 0 ? `Up to ${money(c.onhapBase)}, less your ${money(c.fedFTB)} federal rebate.` : 'Comes with the enhanced rebate.') : 'Your federal rebate already covers the 5%, so the top-up is $0. No double counting.') : whyE },
-  ];
+  if (!lead) { $('#tot').textContent = '$•••,•••'; $('#rows').innerHTML = ['Federal first-time buyer rebate','Ontario top-up on the 5%','Ontario rebate on the 8%'].map(t => `<div class="row"><span class="st off" aria-hidden="true">–</span><div><b>${t}</b><small>Unlock to see if this applies to you.</small></div><span class="v">$••,•••</span></div>`).join(''); $('#left').textContent = '$••,•••'; $('#pvRelief').innerHTML = ''; return; }
+  const whyF = !c.prim ? 'Needs to be your primary residence.' : S.ftb !== 'yes' ? 'For first-time buyers only.' : S.when === 'd' ? 'Agreements from 2031 are outside the window.' : 'Not available at this price.';
+  const whyE = !c.prim ? 'Needs to be your primary residence.' : S.when !== 'b' ? 'Only for agreements signed by March 31, 2027.' : 'Not available at this price.';
   const onLabel = { ftb:'Ontario first-time buyer rebate', enhr:'Ontario Enhanced New Housing Rebate', nhr:'Existing Ontario new housing rebate' }[c.onSrc] || 'Ontario rebate on the 8%';
-  const both = c.onFTB > 0 && c.enhr > 0, full = Math.min(80000, c.p*.08);
-  rows.push({ on: c.ontario > 0, t:onLabel, v:c.ontario, d: !c.ontario ? 'Needs to be your primary residence.' : both ? `You qualify for both Ontario rebates. Together they’re capped at ${money(full)}, so they can’t add up past it.` : c.onSrc === 'nhr' ? 'The base rebate for primary residences, up to $24,000.' : c.ontario >= full - 1 ? 'All of the Ontario 8%, up to $80,000.' : 'Reduced at this price.' });
-  $('#rows').innerHTML = rows.map(r => `<div class="row"><span class="st ${r.on?'on':'off'}" aria-hidden="true">${r.on?'✓':'–'}</span><div><b>${r.t}</b><small>${r.d}</small></div><span class="v">${r.on ? money(r.v) : '$0'}</span></div>`).join('');
-  $('#hst').textContent = money(c.hst); $('#left').textContent = money(Math.max(0, c.hst - c.total));
-  $('#mF').style.width = (c.federal/c.hst*100) + '%'; $('#mO').style.width = (c.ontario/c.hst*100) + '%';
-  $('#totl').textContent = c.total >= c.hst - 1 ? 'All of the HST on this price.' : c.total > 0 ? `${Math.round(c.total/c.hst*100)}% of the ${money(c.hst)} HST on this price.` : 'No relief is estimated for these answers.';
-  $('#pvRelief').innerHTML = c.total > 0 ? `Estimated HST relief at ${money(c.p)}<b>${money(c.total)}</b>` : '';
-  cancelAnimationFrame(raf);
-  const a0 = shownTotal, t = performance.now(), step = n => { const k = reduce ? 1 : clamp((n-t)/700,0,1); shownTotal = a0 + (c.total-a0)*(1-Math.pow(1-k,3)); $('#tot').textContent = money(shownTotal); if (k < 1) raf = requestAnimationFrame(step); };
-  raf = requestAnimationFrame(step);
+  const rows = [
+    { on: c.fedFTB > 0, t:'Federal first-time buyer rebate', d: c.fedFTB > 0 ? 'Likely applies to you.' : whyF },
+    { on: c.onhap > 0, t:'Ontario top-up on the 5%', d: c.onhap > 0 ? 'Likely applies to you.' : c.enhrOk ? 'Your federal rebate already covers this part.' : whyE },
+    { on: c.ontario > 0, t: onLabel, d: c.ontario > 0 ? (c.onFTB > 0 && c.enhr > 0 ? 'You may qualify for two Ontario rebates; Ruchi checks which gives you more.' : 'Likely applies to you.') : 'Needs to be your primary residence.' },
+  ];
+  $('#rows').innerHTML = rows.map(r => `<div class="row"><span class="st ${r.on?'on':'off'}" aria-hidden="true">${r.on?'✓':'–'}</span><div><b>${r.t}</b><small>${r.d}</small></div><span class="v">${r.on ? 'Applies' : 'No'}</span></div>`).join('');
+  $('#left').textContent = 'On your call';
+  const range = relRange(c.total);
+  $('#tot').textContent = range;
+  $('#totl').textContent = c.total > 0 ? 'Likely range for your answers. Your exact amount depends on conditions Ruchi checks with you, and she confirms it before you sign.' : 'No relief is estimated for these answers. Ruchi can check whether another program fits.';
+  $('#pvRelief').innerHTML = c.total > 0 ? `Likely HST relief at ${money(c.p)}<b>${range}</b>` : '';
+}
+function relRange(t) {
+  if (t <= 0) return '$0';
+  const lo = Math.floor(t*.75/5000)*5000, hi = Math.ceil(t/1000)*1000;
+  return `${money(lo)} to ${money(hi)}`;
 }
 $('#price').addEventListener('input', e => { S.price = +e.target.value; renderEst(); });
 $('#when').addEventListener('change', e => { S.when = e.target.value; renderEst(); });
@@ -1018,18 +1035,18 @@ onUnlock.push(renderEst);
 /* ============ discovery: Ruchi's real projects (talktoruchi.ca, Dec 17 2026) ============ */
 const PROJECTS = [
   { city:'Brampton', name:'REVA Westfield', builder:'Great Gulf', sub:'18′ traditional townhomes · Mississauga Rd, Brampton', type:'Townhome', status:'Now selling', from:792990, fromTxt:'$792,990',
-    rows:[['Size','1,940 to 2,275 sq ft'],['Bedrooms','3 to 4'],['Deposit','$80,000 over 180 days'],['Address','8540 Mississauga Road']],
-    note:'Includes 5 appliances and A/C, and a $7,500 décor credit, as listed.', url:'https://talktoruchi.ca/projects', sky:['#1b2a7a','#e6a96a'] },
+    rows:[['Size','1,940 to 2,275 sq ft'],['Bedrooms','3 to 4'],['Deposit','Ask Ruchi'],['Incentives','Ask Ruchi']],
+    note:'', url:'https://talktoruchi.ca/projects', sky:['#1b2a7a','#e6a96a'] },
   { city:'Brampton', name:'Rosemont Grove', builder:'Hallett Homes', sub:'38′ and 41′ detached · Heritage Rd & Steeles Ave W', type:'Detached', status:'Now selling', from:1099000, fromTxt:'$1.099M',
-    rows:[['Size','2,300 to 3,550 sq ft'],['Bedrooms','3 to 7'],['Deposit','10% over 180 days'],['Lots','100+ ft, some on greenspace']],
-    note:'Lot and premium details as listed. Ruchi confirms what’s still available.', url:'https://talktoruchi.ca/projects', sky:['#2a1d4e','#e58a5a'] },
+    rows:[['Size','2,300 to 3,550 sq ft'],['Bedrooms','3 to 7'],['Deposit','Ask Ruchi'],['Lots','Ask Ruchi']],
+    note:'', url:'https://talktoruchi.ca/projects', sky:['#2a1d4e','#e58a5a'] },
   { city:'Oakville', name:'Five Oaks', builder:'Caivan Communities', sub:'Towns and detached on Sixteen Mile Creek · North Oakville', type:'Townhome', also:['Detached'], status:'Now selling', from:799106, fromTxt:'$799,106*',
     photo:'https://caivan.com/wp-content/uploads/2026/08/ADHOC-LIONS-C2-CommunityAerial-260825-FINAL_HR.jpg', photoAlt:'Builder’s aerial rendering of the Five Oaks community in Oakville',
-    rows:[['Size','1,388 to 5,170 sq ft'],['Bedrooms','3 to 6'],['Address','1303 Dundas St W'],['Deposit','Ask Ruchi']],
-    note:'*Grand-opening pricing after eligible rebates and bonus, as listed. Confirm current figures with Ruchi.', url:'https://talktoruchi.ca/five-oaks/', sky:['#3a5fc8','#f2c88f'] },
+    rows:[['Size','1,388 to 5,170 sq ft'],['Bedrooms','3 to 6'],['Deposit','Ask Ruchi'],['Incentives','Ask Ruchi']],
+    note:'*Grand-opening pricing after eligible rebates and bonus, as listed by the builder.', url:'https://talktoruchi.ca/five-oaks/', sky:['#3a5fc8','#f2c88f'] },
   { city:'Mississauga', name:'Aura Towns', builder:'Caivan', sub:'2-storey urban towns · Lakeshore Rd E', type:'Townhome', status:'Sold out', from:560000, fromTxt:'High $500s',
-    rows:[['Size','789 to 1,138 sq ft'],['Bedrooms','2 to 3'],['Status','Sold out, per the builder'],['Area','Lakeshore, Mississauga']],
-    note:'Sold out as of August 2026, per Caivan. Ask Ruchi about similar new towns in Mississauga.', url:'https://talktoruchi.ca/projects', sky:['#0d1240','#7b4dff'] },
+    rows:[['Size','789 to 1,138 sq ft'],['Bedrooms','2 to 3'],['Status','Sold out'],['Similar towns','Ask Ruchi']],
+    note:'', url:'https://talktoruchi.ca/projects', sky:['#0d1240','#7b4dff'] },
 ];
 const CITIES = {
   Brampton:{x:430,y:150,blurb:'New freehold towns and detached homes across north and west Brampton.'},
@@ -1062,10 +1079,11 @@ function card(p) {
       <div class="from"><span>${p.status==='Sold out' ? 'Was from' : 'From'}</span><b>${p.fromTxt}</b></div>
       <div class="gated ${open ? '' : 'locked'}">
         <dl>${p.rows.map(([a,b]) => `<div><dt>${a}</dt><dd>${open ? b : '•••••••'}</dd></div>`).join('')}</dl>
-        <p class="fine">${open ? p.note : 'Incentives and details as listed by the builder.'}</p>
-        <div class="unl"><button class="btn dark" type="button" data-unlock="${esc(p.name)}">Unlock sizes, deposits &amp; incentives</button></div>
+        ${open && p.note ? `<p class="fine">${p.note}</p>` : ''}
+        <div class="unl"><button class="btn dark" type="button" data-unlock="${esc(p.name)}">Unlock sizes and bedrooms</button></div>
       </div>
-      <div class="acts"><a class="btn ${open ? 'dark' : 'line'}" href="#plan" data-city="${p.city}" data-project="${esc(p.name)}">${p.status==='Sold out' ? 'Find me something similar' : 'Ask Ruchi about this'}</a>${open ? `<a class="btn line" href="${p.url}" rel="noopener">Full details<span class="vh"> on ${esc(p.name)}</span></a>` : ''}</div>
+      ${p.status !== 'Sold out' ? `<a class="plans" href="#plan" data-intent="consult" data-city="${p.city}" data-project="${esc(p.name)}"><span class="bp" aria-hidden="true"></span><span><b>Floor plans &amp; price list</b>Shared by Ruchi, with current incentives</span><span aria-hidden="true">→</span></a>` : ''}
+      <div class="acts"><a class="btn ${open ? 'dark' : 'line'}" href="#plan" data-city="${p.city}" data-project="${esc(p.name)}">${p.status==='Sold out' ? 'Find me something similar' : 'Ask Ruchi about this'}</a></div>
     </div></article>`;
 }
 function renderHomes() {
@@ -1079,7 +1097,7 @@ function renderHomes() {
   $('#cityPanel').innerHTML = html + '</div>';
   $('#cityPanel').querySelectorAll('.reveal').forEach(el => io.observe(el));
   $('#cityPanel').querySelectorAll('img[data-type]').forEach(img => img.addEventListener('error', () => { const d = document.createElement('div'); d.innerHTML = homeSVG(img.dataset.type, {sky:['#3a5fc8','#f2c88f']}); img.replaceWith(d.firstChild); }, {once:true}));
-  $('#cityPanel').querySelectorAll('[data-project],[data-city]').forEach(a => a.addEventListener('click', () => prefill(a.dataset.city, a.dataset.project)));
+  $('#cityPanel').querySelectorAll('[data-project],[data-city]').forEach(a => a.addEventListener('click', () => { prefill(a.dataset.city, a.dataset.project); if (a.dataset.intent === 'consult') setIntent('consult'); }));
 }
 function setF(p) { Object.assign(F, p); renderHomes(); }
 $('#fType').onchange = e => setF({type:e.target.value});
