@@ -374,6 +374,8 @@ footer a{color:#dfe2fb}
 .plans .bp::before{content:"";position:absolute;inset:6px;border:1.5px solid #7fe3ff;border-radius:2px;box-shadow:inset 18px 0 0 -16px #7fe3ff,inset 0 -14px 0 -12px #7fe3ff}
 .plans .bp::after{content:"";position:absolute;left:24px;top:6px;bottom:6px;width:1.5px;background:#7fe3ff;box-shadow:12px 10px 0 0 #7fe3ff}
 @media (max-width:700px){.pill{font-size:12px;padding:7px 12px}}
+.pc .credit{position:absolute;right:10px;bottom:10px;z-index:2;font-size:10px;letter-spacing:.04em;color:#fff;background:rgba(5,8,24,.55);padding:3px 8px;border-radius:999px}
+.pc .vis img{background:linear-gradient(180deg,#1b2a7a,#e6a96a)}
 </style>
 </head>
 <body>
@@ -1035,16 +1037,18 @@ onUnlock.push(renderEst);
 /* ============ discovery: Ruchi's real projects (talktoruchi.ca, Dec 17 2026) ============ */
 const PROJECTS = [
   { city:'Brampton', name:'REVA Westfield', builder:'Great Gulf', sub:'18′ traditional townhomes · Mississauga Rd, Brampton', type:'Townhome', status:'Now selling', from:792990, fromTxt:'$792,990',
+    photo:'https://greatgulfstrapi.blob.core.windows.net/greatgulf/lorabay/Block_04_07_Streetscape_Building4_7_5_6_Final_people_4844734b77.jpg', photoAlt:'Builder’s streetscape rendering of Reva at Westfield townhomes', credit:'Rendering: Great Gulf',
     rows:[['Size','1,940 to 2,275 sq ft'],['Bedrooms','3 to 4'],['Deposit','Ask Ruchi'],['Incentives','Ask Ruchi']],
     note:'', url:'https://talktoruchi.ca/projects', sky:['#1b2a7a','#e6a96a'] },
   { city:'Brampton', name:'Rosemont Grove', builder:'Hallett Homes', sub:'38′ and 41′ detached · Heritage Rd & Steeles Ave W', type:'Detached', status:'Now selling', from:1099000, fromTxt:'$1.099M',
     rows:[['Size','2,300 to 3,550 sq ft'],['Bedrooms','3 to 7'],['Deposit','Ask Ruchi'],['Lots','Ask Ruchi']],
     note:'', url:'https://talktoruchi.ca/projects', sky:['#2a1d4e','#e58a5a'] },
   { city:'Oakville', name:'Five Oaks', builder:'Caivan Communities', sub:'Towns and detached on Sixteen Mile Creek · North Oakville', type:'Townhome', also:['Detached'], status:'Now selling', from:799106, fromTxt:'$799,106*',
-    photo:'https://caivan.com/wp-content/uploads/2026/08/ADHOC-LIONS-C2-CommunityAerial-260825-FINAL_HR.jpg', photoAlt:'Builder’s aerial rendering of the Five Oaks community in Oakville',
+    photo:'https://caivan.com/wp-content/uploads/2026/08/ADHOC-LIONS-C2-CommunityAerial-260825-FINAL_HR.jpg', photoAlt:'Builder’s aerial rendering of the Five Oaks community in Oakville', credit:'Rendering: Caivan',
     rows:[['Size','1,388 to 5,170 sq ft'],['Bedrooms','3 to 6'],['Deposit','Ask Ruchi'],['Incentives','Ask Ruchi']],
     note:'*Grand-opening pricing after eligible rebates and bonus, as listed by the builder.', url:'https://talktoruchi.ca/five-oaks/', sky:['#3a5fc8','#f2c88f'] },
   { city:'Mississauga', name:'Aura Towns', builder:'Caivan', sub:'2-storey urban towns · Lakeshore Rd E', type:'Townhome', status:'Sold out', from:560000, fromTxt:'High $500s',
+    photo:'https://caivan.com/wp-content/uploads/2026/08/Lakefront__Ogden_Park_web-1-scaled.jpg', photoAlt:'Builder’s rendering of the Aura townhomes overlooking Ogden Park, Lakeview Village', credit:'Rendering: Caivan',
     rows:[['Size','789 to 1,138 sq ft'],['Bedrooms','2 to 3'],['Status','Sold out'],['Similar towns','Ask Ruchi']],
     note:'', url:'https://talktoruchi.ca/projects', sky:['#0d1240','#7b4dff'] },
 ];
@@ -1074,7 +1078,7 @@ function card(p) {
   const vis = p.photo ? `<img src="${p.photo}" alt="${esc(p.photoAlt)}" loading="lazy" decoding="async" data-type="${p.type}">` : homeSVG(p.type, {sky:p.sky});
   const open = !!lead;
   return `<article class="pc reveal">
-    <div class="vis">${vis}<span class="badge ${p.status==='Sold out'?'so':''}">${p.status}</span></div>
+    <div class="vis">${vis}<span class="badge ${p.status==='Sold out'?'so':''}">${p.status}</span>${p.photo && p.credit ? `<span class="credit">${p.credit}</span>` : ''}</div>
     <div class="body"><div class="bld">${p.builder} · ${p.city}</div><h4>${p.name}</h4><p class="sub">${p.sub}</p>
       <div class="from"><span>${p.status==='Sold out' ? 'Was from' : 'From'}</span><b>${p.fromTxt}</b></div>
       <div class="gated ${open ? '' : 'locked'}">
@@ -1096,7 +1100,7 @@ function renderHomes() {
   if (!selling) html += `<div class="shortlist reveal"><div class="art">${homeSVG(F.type !== 'all' ? F.type : 'Townhome', {line:false})}</div><div><div class="kick">Shortlist on request</div><h4>Nothing listed for this search right now.</h4><p>New releases often reach agents before the public launch. Tell Ruchi your budget and timeline, and she’ll put together a ${where === 'GTA West' ? '' : where + ' '}shortlist for you.</p><a class="btn gold" href="#plan" data-city="${F.city === 'all' ? '' : F.city}">Request a shortlist</a></div></div>`;
   $('#cityPanel').innerHTML = html + '</div>';
   $('#cityPanel').querySelectorAll('.reveal').forEach(el => io.observe(el));
-  $('#cityPanel').querySelectorAll('img[data-type]').forEach(img => img.addEventListener('error', () => { const d = document.createElement('div'); d.innerHTML = homeSVG(img.dataset.type, {sky:['#3a5fc8','#f2c88f']}); img.replaceWith(d.firstChild); }, {once:true}));
+  $('#cityPanel').querySelectorAll('img[data-type]').forEach(img => img.addEventListener('error', () => { const d = document.createElement('div'); d.innerHTML = homeSVG(img.dataset.type, {sky:['#3a5fc8','#f2c88f']}); const cr = img.parentElement.querySelector('.credit'); if (cr) cr.remove(); img.replaceWith(d.firstChild); }, {once:true}));
   $('#cityPanel').querySelectorAll('[data-project],[data-city]').forEach(a => a.addEventListener('click', () => { prefill(a.dataset.city, a.dataset.project); if (a.dataset.intent === 'consult') setIntent('consult'); }));
 }
 function setF(p) { Object.assign(F, p); renderHomes(); }
