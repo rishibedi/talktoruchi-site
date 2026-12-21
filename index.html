@@ -44,8 +44,8 @@ body {
 ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 4px; }
 
 /* ─── FIRST HOME + MISSISSAUGA LIVING BAND ─── */
-.fh-band{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(201,151,74,0.3);border-bottom:1px solid rgba(201,151,74,0.3)}
-.fh-strip{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:28px 48px;background:var(--cream);color:var(--navy);text-decoration:none}
+.fh-band{display:grid;grid-template-columns:1fr;border-top:1px solid rgba(201,151,74,0.3);border-bottom:1px solid rgba(201,151,74,0.3)}
+.fh-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 22px;padding:26px 48px;text-align:center;background:var(--cream);color:var(--navy);text-decoration:none}
 .fh-strip.ml{background:var(--cream2);border-left:1px solid rgba(201,151,74,0.3)}
 .fh-strip .fh-k{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:#7d5810}
 .fh-strip .fh-t{font-family:'Cormorant Garamond',serif;font-size:25px;font-weight:600;line-height:1.2}
@@ -55,6 +55,8 @@ body {
 @media (max-width:800px){.fh-band{grid-template-columns:1fr}.fh-strip{padding:22px 22px}.fh-strip.ml{border-left:0;border-top:1px solid rgba(201,151,74,0.3)}.fh-strip .fh-t{font-size:21px}}
 
 /* ─── NAV ─── */
+.nav-links a.nav-new{color:var(--gold2);font-weight:600}
+.nav-links a.nav-new span{margin-left:6px;font-size:9px;letter-spacing:.14em;text-transform:uppercase;background:var(--gold);color:var(--navy);padding:2px 6px;border-radius:4px;vertical-align:2px}
 nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 100;
   display: flex; align-items: center; justify-content: space-between;
@@ -984,7 +986,7 @@ footer {
     <a href="#areas">Areas</a>
     <a href="/projects">Projects</a>
     <a href="/preconstruction">Pre-Construction</a>
-    <a href="/first-home/">First Home</a>
+    <a href="/first-home/" class="nav-new">First Home <span>New</span></a>
     <a href="#reviews">Reviews</a>
     <a href="#chat" class="nav-cta">Chat Now ✦</a>
   </div>
@@ -999,7 +1001,6 @@ footer {
   <a href="/projects" class="mobile-link">Projects</a>
   <a href="/preconstruction" class="mobile-link">Pre-Construction</a>
   <a href="/first-home/" class="mobile-link">First Home GTA</a>
-  <a href="/mississauga-living/" class="mobile-link">Mississauga Living</a>
   <a href="#reviews" class="mobile-link">Reviews</a>
   <a href="#chat" class="nav-cta mobile-link">Chat Now ✦</a>
 </div>
@@ -1065,14 +1066,9 @@ footer {
 <!-- FIRST HOME GTA + MISSISSAUGA LIVING -->
 <div class="fh-band">
   <a class="fh-strip" href="/first-home/">
-    <span class="fh-k">Buying · Your First Home GTA</span>
+    <span class="fh-k">New · Your First Home GTA</span>
     <span class="fh-t">First-time buyer? Eligible buyers can get up to <b>$130,000</b> back in HST on a new home.</span>
     <span class="fh-c">See homes &amp; your estimate →</span>
-  </a>
-  <a class="fh-strip ml" href="/mississauga-living/">
-    <span class="fh-k">Selling · Mississauga Living</span>
-    <span class="fh-t">Own a home in Mississauga? Find out <b>what it’s worth</b> today.</span>
-    <span class="fh-c">Get my home value →</span>
   </a>
 </div>
 
@@ -1157,7 +1153,7 @@ footer {
       <div class="spec-card">
         <div class="spec-icon">🏡</div>
         <div class="spec-title">Resale Homes</div>
-        <div class="spec-desc">Whether buying or selling, Ruchi's proven marketing strategy — professional photography, video walkthrough, strategic pricing — delivers results where others can't. Homes sold in weeks, not months.<br><a href="/mississauga-living/" style="color:var(--gold);font-weight:600;text-decoration:none">What’s your Mississauga home worth? →</a></div>
+        <div class="spec-desc">Whether buying or selling, Ruchi's proven marketing strategy — professional photography, video walkthrough, strategic pricing — delivers results where others can't. Homes sold in weeks, not months.</div>
       </div>
       <div class="spec-card">
         <div class="spec-icon">📈</div>
@@ -1199,10 +1195,10 @@ footer {
         <div class="area-name">Brampton</div>
         <div class="area-type">Family Homes · Pre-Con</div>
       </div>
-      <a class="area-pill" href="/mississauga-living/" style="display:block;text-decoration:none;color:inherit;cursor:pointer">
+      <div class="area-pill">
         <div class="area-name">Mississauga</div>
-        <div class="area-type">All Property Types · Home values →</div>
-      </a>
+        <div class="area-type">All Property Types</div>
+      </div>
       <div class="area-pill">
         <div class="area-name">Vaughan</div>
         <div class="area-type">Detached · Townhomes</div>
@@ -1416,7 +1412,6 @@ footer {
       <a href="/projects">Projects</a>
       <a href="/preconstruction">Pre-Construction</a>
       <a href="/first-home/">Your First Home GTA</a>
-      <a href="/mississauga-living/">Mississauga Living · Home Values</a>
       <a href="#reviews">Reviews</a>
       <a href="https://ruchibedi.royallepage.ca" target="_blank">View Listings</a>
     </div>
