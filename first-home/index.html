@@ -57,15 +57,30 @@ nav.top ul a{text-decoration:none}nav.top ul a:hover{color:#fff}
 nav.top .btn{padding:10px 18px;font-size:13px}
 @media (max-width:900px){nav.top ul{display:none}}
 
-#hero{position:relative;padding:clamp(136px,16vh,170px) var(--pad) 0;background:var(--navy);overflow:clip}
-.hgrid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,64px);align-items:end}
-.hcopy{padding-bottom:clamp(40px,6vh,72px)}
-.hstars{display:flex;flex-wrap:wrap;align-items:center;gap:10px;color:var(--gold);font-size:15px;font-weight:500}
-.hstars b{letter-spacing:3px;font-size:19px;font-weight:400}
-.hcopy h1{margin:20px 0 0;font-size:clamp(44px,5.6vw,90px);line-height:.98}
-.hcopy h1 em{color:var(--gold);font-style:italic}
-.hcite{margin:14px 0 0;font-size:14px;color:var(--muted)}
-.hsub{margin:26px 0 0;max-width:34em;font-size:clamp(17px,1.4vw,19px);line-height:1.6;color:#dde3ec}
+#hero{position:relative;padding:clamp(132px,15vh,160px) var(--pad) clamp(40px,5vw,64px);background:var(--navy);overflow:clip}
+.hgrid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hcopy{padding:10px 0}
+.hpre{margin:0;font:600 12px Outfit,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.hbig{margin:14px 0 0;font:700 clamp(54px,6.4vw,104px)/.92 Outfit,sans-serif;letter-spacing:-.03em;text-transform:uppercase;color:var(--warm)}
+.hbig span{display:block;color:var(--blue)}
+.hline{margin:20px 0 0;font:italic 600 clamp(24px,2.2vw,30px) "Cormorant Garamond",Georgia,serif;color:var(--gold)}
+.hsub{margin:16px 0 0;max-width:34em;font-size:clamp(16px,1.3vw,18px);line-height:1.6;color:#dde3ec}
+.hcta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin-top:28px}
+.hcta .btn.big{font-size:17px;padding:18px 32px;border-radius:8px}
+.hcta span{font-size:14px;color:var(--muted)}
+.hstars{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:28px;padding-top:18px;border-top:1px solid rgba(201,151,74,.25);color:var(--gold);font-size:14px}
+.hstars b{letter-spacing:3px;font-size:16px;font-weight:400}
+.hcap{position:absolute;left:0;right:0;bottom:0;padding:70px 24px 20px;background:linear-gradient(180deg,rgba(10,22,40,0),rgba(10,22,40,.92));display:flex;flex-direction:column;gap:2px}
+.hcap .hk{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.hcap b{font:600 28px "Cormorant Garamond",Georgia,serif;color:var(--warm)}
+.hcap>span:not(.hk){font-size:13px;color:#c5cedb}
+.hcap .ga{display:flex;gap:16px;margin-top:6px;font-size:14px;font-weight:600}.hcap .ga a{color:var(--gold);text-decoration:none}
+.sstrip{background:var(--warm);color:var(--navy);padding:clamp(26px,3.4vw,40px) var(--pad)}
+.sstrip .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:14px 36px}
+.sstrip h2{margin:0;font-size:clamp(28px,2.6vw,36px);flex:0 0 auto}
+.sbox{flex:1 1 560px;min-width:0}
+.sstrip .search{margin-top:0;background:#fff;border:1px solid #ddd3c2;max-width:none}
+.sstrip .hsec{color:#4a5568;margin-top:10px;font-size:14px}.sstrip .hsec a{color:var(--goldInk)}
 .search{margin-top:26px;background:var(--warm);border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:4px;max-width:720px}
 .search label{flex:1 1 130px;display:flex;flex-direction:column;padding:6px 14px;font-size:12px;color:#4a5568}
 .search label+label{border-left:1px solid #ddd3c2}
@@ -73,8 +88,8 @@ nav.top .btn{padding:10px 18px;font-size:13px}
 .search .btn{border-radius:8px;flex:1 0 auto;min-height:52px}
 .hsec{display:inline-block;margin-top:16px;font-size:15px;color:#dde3ec}
 .hsec a{color:var(--gold)}
-.hphoto{position:relative;height:clamp(520px,70vh,760px)}
-.hphoto .frame{position:absolute;inset:0;border-radius:18px 18px 0 0;overflow:hidden;background:#3d4656}
+.hphoto{position:relative;height:clamp(520px,68vh,720px)}
+.hphoto .frame{position:absolute;inset:0;border-radius:16px;overflow:hidden;background:#3d4656}
 .hphoto img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
 .hphoto svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .hphoto .tag{position:absolute;left:0;bottom:28px;background:var(--navy);border:1px solid rgba(201,151,74,.55);padding:12px 16px}
@@ -92,11 +107,11 @@ a.rc:hover{transform:translateY(-3px)}
 .rc .sm{font-size:14px;color:#4a5568}
 .rc.dark{background:var(--navy);color:var(--warm)}
 .rc.dark .src{color:var(--gold)}.rc.dark .sm{color:#c5cedb}
-.ribbon{position:fixed;top:0;left:0;right:0;z-index:31;height:40px;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 var(--pad);font-size:13.5px;color:var(--navy);text-decoration:none;white-space:nowrap;overflow:hidden;background:linear-gradient(100deg,#b98535 0%,#e8b96a 35%,#f5d08a 50%,#e8b96a 65%,#b98535 100%);background-size:220% 100%;animation:sheen 6s linear infinite}
-.ribbon b{font-weight:700}.ribbon .rcta{margin-left:6px;background:var(--navy);color:var(--gold);font-weight:600;padding:5px 12px;border-radius:999px;font-size:12.5px}
-.ribbon .rdot{width:8px;height:8px;border-radius:50%;background:#0a1628;box-shadow:0 0 0 0 rgba(10,22,40,.6);animation:pulse 1.8s infinite}
-@keyframes sheen{from{background-position:110% 0}to{background-position:-110% 0}}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(10,22,40,.55)}70%{box-shadow:0 0 0 9px rgba(10,22,40,0)}100%{box-shadow:0 0 0 0 rgba(10,22,40,0)}}
+.ribbon{position:fixed;top:0;left:0;right:0;z-index:31;height:40px;display:flex;align-items:center;overflow:hidden;white-space:nowrap;background:#050b16;border-bottom:1px solid rgba(201,151,74,.4);color:var(--gold);font-size:13px;letter-spacing:.06em;text-decoration:none}
+.ribbon .rtrack{display:inline-flex;gap:36px;padding-right:36px;animation:rtick 38s linear infinite}
+.ribbon b{color:var(--warm);font-weight:600}.ribbon .rs{color:rgba(201,151,74,.6)}
+.ribbon:hover .rtrack{animation-play-state:paused}
+@keyframes rtick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 nav.top{top:40px}
 html{scroll-padding-top:110px}
 html,body{overflow-x:clip}
@@ -109,12 +124,6 @@ html,body{overflow-x:clip}
 .wslive{display:inline-flex;align-items:center;gap:8px;background:rgba(74,222,128,.12);color:#86efac;border:1px solid rgba(134,239,172,.35)}
 .wslive i{width:8px;height:8px;border-radius:50%;background:#4ade80;animation:pulseg 1.8s infinite}
 @keyframes pulseg{0%{box-shadow:0 0 0 0 rgba(74,222,128,.6)}70%{box-shadow:0 0 0 8px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
-.wbadge{position:absolute;right:16px;top:16px;z-index:3;display:flex;flex-direction:column;gap:2px;padding:14px 18px 14px 16px;min-width:200px;text-decoration:none;color:var(--warm);background:rgba(10,22,40,.92);backdrop-filter:blur(8px);border:1px solid rgba(201,151,74,.6);border-left:3px solid var(--blue);border-radius:10px;box-shadow:0 14px 30px -12px rgba(0,0,0,.55);transition:border-color .25s,transform .25s}
-.wbadge .wb-k{font:600 10.5px Outfit,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
-.wbadge .wb-t{font:600 22px/1.15 "Cormorant Garamond",Georgia,serif}
-.wbadge .wb-c{margin-top:6px;font:600 13px Outfit,sans-serif;color:var(--gold)}
-.wbadge:hover{border-color:var(--gold);transform:translateY(-2px)}
-@media (max-width:900px){.wbadge{display:none}}
 .wsfree{background:var(--blue);color:var(--navy)}
 .wssoon{border:1px solid rgba(232,185,106,.5);color:var(--gold)}
 .ws h2{font-size:clamp(40px,4.8vw,68px);line-height:1;margin:6px 0 14px}
@@ -161,8 +170,8 @@ html,body{overflow-x:clip}
 .tk-done .ok{width:58px;height:58px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:var(--gold);font-size:28px}
 .tk-done h3{margin:0 0 6px;font:600 28px "Cormorant Garamond",Georgia,serif}.tk-done p{margin:0;color:#4a5568;line-height:1.5}
 @media (max-width:900px){.wscard{grid-template-columns:1fr}.ticket{transform:none}.wslearn{grid-template-columns:1fr}}
-@media (max-width:600px){.ribbon{font-size:12.5px;gap:7px}.ribbon .rdot{display:none}.ribbon .rsep,.ribbon>span:nth-of-type(3){display:none}.ribbon .rcta{padding:4px 10px}}
-@media (prefers-reduced-motion:reduce){.ribbon,.wscard,.tk-btn::after,.ribbon .rdot,.wslive i{animation:none}}
+
+@media (prefers-reduced-motion:reduce){.ribbon .rtrack,.wscard,.tk-btn::after,.wslive i{animation:none}}
 #thread{background:var(--navy);padding:clamp(70px,9vw,120px) var(--pad) 0}
 #thread .in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:center}
 #thread h2{font-size:clamp(38px,4.4vw,62px);line-height:1;margin:14px 0 12px}
@@ -174,7 +183,7 @@ html,body{overflow-x:clip}
 .tcap{font:italic 600 22px "Cormorant Garamond",Georgia,serif;color:var(--gold);margin-top:6px;min-height:1.4em}
 @media (max-width:900px){.hgrid,#thread .in{grid-template-columns:1fr}.hphoto{height:min(120vw,560px);max-width:460px;width:100%;margin:0 auto}.rband .in{grid-template-columns:1fr}.search label+label{border-left:0}}
 
-@media (max-width:700px){#hero{padding-top:124px}.hphoto{order:-1;height:300px;max-width:300px}.hphoto .tag{left:-6px;bottom:10px;padding:6px 12px;display:flex;align-items:center;gap:14px}.hphoto .tag b{font-size:18px}.hphoto .tag>span{display:none}.hphoto .tag .ga{margin-top:0}.hcopy{padding-bottom:32px}.hcopy h1{font-size:36px;margin-top:14px}.hsub{margin-top:16px;font-size:16px}.search{margin-top:18px}}
+@media (max-width:700px){#hero{padding-top:112px}.hphoto{height:340px}.hbig{font-size:46px}.hcap b{font-size:22px}.hcap{padding:50px 16px 14px}.hcta .btn.big{width:100%;text-align:center}}
 
 #relief{position:relative;background:linear-gradient(180deg,#0a1628 0%,#111f3a 100%);padding:clamp(100px,13vw,170px) 0 0;overflow:hidden}
 .relhead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(30px,6vw,90px);align-items:end}
@@ -450,7 +459,7 @@ footer a{color:#dde3ec}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<a class="ribbon" href="#workshops"><span class="rdot" aria-hidden="true"></span><b>Free first-time buyer workshop</b><span class="rsep" aria-hidden="true">·</span><span>Coming soon</span><span class="rcta">Reserve your seat →</span></a>
+<a class="ribbon" href="#workshops" aria-label="Now registering: free first-time buyer workshop, hosted by Ruchi Bedi. Reserve your free seat."><span class="rtrack" aria-hidden="true"><span><b>NOW REGISTERING</b></span><span>Free first-time buyer workshop</span><span class="rs">·</span><span>Hosted by Ruchi Bedi, Broker</span><span class="rs">·</span><span>Reserve your free seat</span><span class="rs">·</span><span><b>NOW REGISTERING</b></span><span>Free first-time buyer workshop</span><span class="rs">·</span><span>Hosted by Ruchi Bedi, Broker</span><span class="rs">·</span><span>Reserve your free seat</span><span class="rs">·</span></span></a>
 <nav class="top" id="nav" aria-label="Main">
   <a class="brand" href="#hero">Your First Home <b>GTA</b></a>
   <ul>
@@ -466,11 +475,26 @@ footer a{color:#dde3ec}
 <main id="main">
 <section id="hero" aria-labelledby="heroH">
   <div class="hgrid">
+    <div class="hphoto">
+      <div class="frame"><img src="img/ruchi.jpg" alt="Ruchi Bedi" width="800" height="1100" fetchpriority="high"></div>
+      <div class="hcap"><span class="hk">Your host</span><b>Ruchi Bedi</b><span>Broker · Royal LePage Signature Realty, Brokerage</span>
+        <span class="ga"><a href="tel:+14169103726" aria-label="Call Ruchi at 416-910-3726">Call</a><a href="sms:+14169103726?&body=Hi%20Ruchi%2C%20I%20found%20your%20First%20Home%20GTA%20page%20and%20have%20a%20question." aria-label="Text Ruchi at 416-910-3726">Text</a></span></div>
+    </div>
     <div class="hcopy">
+      <p class="hpre">Talk to Ruchi presents</p>
+      <h1 id="heroH" class="hbig">First Home <span>Workshop</span></h1>
+      <p class="hline">Buy your first GTA home with a plan.</p>
+      <p class="hsub">A free workshop for first-time buyers in Peel and Halton. Budget, pre-approval, up to $130,000 in HST relief, and buying new construction, in plain language.</p>
+      <div class="hcta"><a class="btn primary big" href="#workshops">Reserve your free seat</a><span>Takes 20 seconds. You’ll get the invite first.</span></div>
       <div class="hstars"><b aria-hidden="true">★★★★★</b><span>4.99 from 25+ verified reviews · 50+ reviews on Google</span></div>
-      <h1 id="heroH" class="serif">“We couldn’t have asked for a more <em>supportive guide.</em>”</h1>
-      <p class="hcite">A verified client review on RankMyAgent</p>
-      <p class="hsub">I’m Ruchi Bedi, a Broker with Royal LePage Signature Realty. I help first-time buyers in Peel and Halton find a new home, and check whether they can get up to $130,000 back in HST.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sstrip" aria-label="Search new homes">
+  <div class="in">
+    <h2 class="serif">Looking for a home now?</h2>
+    <div class="sbox">
       <form class="search" id="search" role="search" aria-label="Search new homes">
         <label>City<select name="city"><option value="all">All GTA West</option><option>Brampton</option><option>Mississauga</option><option>Oakville</option><option>Burlington</option><option>Milton</option></select></label>
         <label>Home type<select name="type"><option value="all">Any type</option><option>Detached</option><option>Semi-detached</option><option>Bungalow</option><option>Townhome</option><option>Condo</option></select></label>
@@ -478,12 +502,6 @@ footer a{color:#dde3ec}
         <button class="btn primary" type="submit">Find homes</button>
       </form>
       <p class="hsec">Prefer to talk? <a href="sms:+14169103726?&body=Hi%20Ruchi%2C%20I%20found%20your%20First%20Home%20GTA%20page%20and%20have%20a%20question.">Text Ruchi</a> or <a href="#plan" data-intent="consult">book a free consultation</a>.</p>
-    </div>
-    <div class="hphoto">
-      <div class="frame"><img src="img/ruchi.jpg" alt="Ruchi Bedi" width="800" height="1100" fetchpriority="high"></div>
-      <a class="wbadge" href="#workshops"><span class="wb-k">Free workshop</span><span class="wb-t">First-time buyers</span><span class="wb-c">Coming soon · Reserve a seat →</span></a>
-      <div class="tag"><b>Ruchi Bedi</b><span>Broker · Royal LePage Signature Realty, Brokerage</span>
-        <div class="ga"><a href="tel:+14169103726" aria-label="Call Ruchi at 416-910-3726">Call</a><a href="sms:+14169103726?&body=Hi%20Ruchi%2C%20I%20found%20your%20First%20Home%20GTA%20page%20and%20have%20a%20question." aria-label="Text Ruchi at 416-910-3726">Text</a></div></div>
     </div>
   </div>
 </section>
@@ -494,7 +512,7 @@ footer a{color:#dde3ec}
     <div class="wsl">
       <div class="wstags"><span class="wslive"><i aria-hidden="true"></i>Registration open</span><span class="wsfree">Free</span></div>
       <p class="kick">Your First Home GTA · Workshop</p>
-      <h2 id="wsH" class="serif">Buy your first home <em>with a plan.</em></h2>
+      <h2 id="wsH" class="serif">Reserve your <em>free seat.</em></h2>
       <p class="wslede">A free, plain-language workshop with Ruchi for first-time buyers in Peel and Halton. Bring your questions. Leave knowing your next steps.</p>
       <h3 class="wsh3">What you’ll learn</h3>
       <ol class="wslearn">
@@ -512,7 +530,7 @@ footer a{color:#dde3ec}
       <div class="tk-top"><span class="tk-adm">Admit · Free</span><span class="tk-no">First Home GTA</span></div>
       <dl class="tk-facts">
         <div><dt>Host</dt><dd>Ruchi Bedi, Broker</dd></div>
-        <div><dt>Where</dt><dd>To be announced</dd></div>
+        <div><dt>For</dt><dd>First-time buyers</dd></div>
         <div><dt>Cost</dt><dd>Free</dd></div>
         <div><dt>You leave with</dt><dd>Your own first-home plan</dd></div>
       </dl>
@@ -961,7 +979,7 @@ function setLead(l) { lead = l; try { localStorage.setItem(LS, JSON.stringify(l)
 const gate = $('#gate'), gf = $('#gf');
 let gateCtx = null, lastFocus = null;
 const GATE_COPY = {
-  workshop: ['Register for the free workshop', 'The date and location are coming soon. Ruchi will send you the invite first.'],
+  workshop: ['Register for the free workshop', 'Register and Ruchi will send you the workshop details.'],
   estimate: ['Unlock your personal estimate', 'See your likely range right away. Ruchi confirms your exact amount with you.'],
   project: p => [`Unlock ${p} details`, 'See sizes and bedrooms now. Ruchi shares floor plans, deposits and current incentives with you directly.'],
 };
@@ -992,9 +1010,9 @@ gf.addEventListener('submit', async e => {
   const prev = lead; lead = { name, email };
   try {
     if (isW) {
-      await send(basePayload({ form_type: 'workshop', email_consent: gf.elements.consent_email.checked, sms_consent: false, message: 'Registered for the First Home GTA workshop (date and location to be announced).' }));
+      await send(basePayload({ form_type: 'workshop', email_consent: gf.elements.consent_email.checked, sms_consent: false, message: 'Registered for the First Home GTA workshop.' }));
       setLead({ name, email }); closeGate();
-      $('#wsAct').innerHTML = '<p class="wsdone" role="status">You’re registered. Ruchi will send the date and location as soon as they’re set.</p>';
+      $('#wsAct').innerHTML = '<p class="wsdone" role="status">You’re registered. Ruchi will send you the workshop details.</p>';
       if (typeof gtag === 'function') gtag('event', 'generate_lead', { form: 'workshop' });
       b.disabled = false; return;
     }
@@ -1019,9 +1037,9 @@ wsf.addEventListener('submit', async e => {
   const seats = f.seats.value, fmt = f.fmt.value, prev = lead; lead = { name, email };
   try {
     await send(basePayload({ form_type: 'workshop', phone, email_consent: f.consent_email.checked, sms_consent: false,
-      message: `Workshop registration (date and location to be announced). Seats: ${seats}. Prefers: ${fmt}.` }));
+      message: `Workshop registration. Seats: ${seats}. Prefers: ${fmt}.` }));
     setLead({ name, email });
-    $('#wsTicket').querySelector('.tk-form').outerHTML = `<div class="tk-done" role="status"><div class="ok" aria-hidden="true">✓</div><h3>Your seat is reserved</h3><p>Thanks, ${name.split(' ')[0].replace(/[<>&"]/g,'')}. Ruchi will email you the date and location as soon as they’re set.</p></div>`;
+    $('#wsTicket').querySelector('.tk-form').outerHTML = `<div class="tk-done" role="status"><div class="ok" aria-hidden="true">✓</div><h3>Your seat is reserved</h3><p>Thanks, ${name.split(' ')[0].replace(/[<>&"]/g,'')}. Ruchi will email you the workshop details.</p></div>`;
     $('#wsTicket').querySelector('.tk-perf').remove();
     try { localStorage.setItem('fhg_ws_v1', '1'); } catch {}
     if (typeof gtag === 'function') gtag('event', 'generate_lead', { form: 'workshop' });
