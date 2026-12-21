@@ -57,7 +57,7 @@ nav.top ul a{text-decoration:none}nav.top ul a:hover{color:#fff}
 nav.top .btn{padding:10px 18px;font-size:13px}
 @media (max-width:900px){nav.top ul{display:none}}
 
-#hero{position:relative;padding:clamp(136px,16vh,170px) var(--pad) 0;background:var(--navy);overflow:hidden}
+#hero{position:relative;padding:clamp(136px,16vh,170px) var(--pad) 0;background:var(--navy);overflow:clip}
 .hgrid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,64px);align-items:end}
 .hcopy{padding-bottom:clamp(40px,6vh,72px)}
 .hstars{display:flex;flex-wrap:wrap;align-items:center;gap:10px;color:var(--gold);font-size:15px;font-weight:500}
@@ -101,7 +101,8 @@ a.rc:hover{transform:translateY(-3px)}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(10,22,40,.55)}70%{box-shadow:0 0 0 9px rgba(10,22,40,0)}100%{box-shadow:0 0 0 0 rgba(10,22,40,0)}}
 nav.top{top:40px}
 html{scroll-padding-top:110px}
-.ws{position:relative;background:#081221;padding:clamp(56px,7vw,96px) var(--pad);overflow:hidden}
+html,body{overflow-x:clip}
+.ws{position:relative;background:#081221;padding:clamp(56px,7vw,96px) var(--pad);overflow:clip}
 .wsglow{position:absolute;inset:-30% -10% auto;height:120%;background:radial-gradient(40% 50% at 20% 30%,rgba(201,151,74,.22),transparent 70%),radial-gradient(35% 45% at 85% 70%,rgba(232,185,106,.14),transparent 70%);pointer-events:none}
 .wscard{position:relative;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:clamp(28px,4vw,56px);padding:clamp(26px,3.4vw,48px);border-radius:28px;background:linear-gradient(#0d1a30,#0d1a30) padding-box,linear-gradient(120deg,#c9974a,#f5d08a,#7d5810,#e8b96a,#c9974a) border-box;border:1.5px solid transparent;background-size:100% 100%,300% 300%;animation:bord 9s ease infinite;box-shadow:0 30px 80px -30px rgba(0,0,0,.7)}
 @keyframes bord{0%,100%{background-position:0 0,0% 50%}50%{background-position:0 0,100% 50%}}
@@ -110,6 +111,16 @@ html{scroll-padding-top:110px}
 .wslive{display:inline-flex;align-items:center;gap:8px;background:rgba(74,222,128,.12);color:#86efac;border:1px solid rgba(134,239,172,.35)}
 .wslive i{width:8px;height:8px;border-radius:50%;background:#4ade80;animation:pulseg 1.8s infinite}
 @keyframes pulseg{0%{box-shadow:0 0 0 0 rgba(74,222,128,.6)}70%{box-shadow:0 0 0 8px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+.wbadge{position:absolute;right:4px;top:22%;z-index:3;width:178px;aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;text-decoration:none;color:var(--navy);background:radial-gradient(circle at 30% 25%,#fff3d6,#f5d08a 35%,#e8b96a 60%,#c9974a);box-shadow:0 0 0 6px rgba(245,208,138,.25),0 18px 40px -10px rgba(0,0,0,.6),0 0 60px rgba(245,208,138,.45);transform:rotate(8deg);animation:wbob 3.6s ease-in-out infinite}
+.wbadge::before{content:"";position:absolute;inset:8px;border-radius:50%;border:1.5px dashed rgba(10,22,40,.45);animation:wspin 22s linear infinite}
+.wbadge .wb-k{font:700 11.5px Outfit,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.wbadge .wb-t{font:600 31px/1 "Cormorant Garamond",Georgia,serif}
+.wbadge .wb-c{margin-top:6px;font:600 12px Outfit,sans-serif;background:var(--navy);color:var(--gold);padding:6px 11px;border-radius:999px}
+.wbadge:hover{animation-play-state:paused;transform:rotate(0) scale(1.05)}
+@keyframes wbob{0%,100%{transform:rotate(8deg) translateY(0)}50%{transform:rotate(5deg) translateY(-8px)}}
+@keyframes wspin{to{transform:rotate(360deg)}}
+@media (max-width:700px){.wbadge{width:124px;right:-10px;top:6%}.wbadge .wb-t{font-size:22px}.wbadge .wb-k{font-size:9.5px}.wbadge .wb-c{font-size:10.5px;padding:5px 8px}}
+@media (prefers-reduced-motion:reduce){.wbadge,.wbadge::before{animation:none}}
 .wsfree{background:var(--blue);color:var(--navy)}
 .wssoon{border:1px solid rgba(232,185,106,.5);color:var(--gold)}
 .ws h2{font-size:clamp(40px,4.8vw,68px);line-height:1;margin:6px 0 14px}
@@ -477,6 +488,7 @@ footer a{color:#dde3ec}
     <div class="hphoto">
       <div class="frame"><img src="img/ruchi.jpg" alt="Ruchi Bedi" width="800" height="1100" fetchpriority="high"></div>
       <svg viewBox="0 0 600 760" preserveAspectRatio="none" aria-hidden="true"><path class="arch" pathLength="1" d="M4 760 V300 A296 296 0 0 1 596 300 V760" fill="none" stroke="#c9974a" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
+      <a class="wbadge" href="#workshops"><span class="wb-k">Free workshop</span><span class="wb-t">Coming soon</span><span class="wb-c">Reserve your seat →</span></a>
       <div class="tag"><b>Ruchi Bedi</b><span>Broker · Royal LePage Signature Realty, Brokerage</span>
         <div class="ga"><a href="tel:+14169103726" aria-label="Call Ruchi at 416-910-3726">Call</a><a href="sms:+14169103726?&body=Hi%20Ruchi%2C%20I%20found%20your%20First%20Home%20GTA%20page%20and%20have%20a%20question." aria-label="Text Ruchi at 416-910-3726">Text</a></div></div>
     </div>
@@ -487,7 +499,7 @@ footer a{color:#dde3ec}
   <div class="wsglow" aria-hidden="true"></div>
   <div class="wscard">
     <div class="wsl">
-      <div class="wstags"><span class="wslive"><i aria-hidden="true"></i>Registration open</span><span class="wsfree">Free</span><span class="wssoon">Date coming soon</span></div>
+      <div class="wstags"><span class="wslive"><i aria-hidden="true"></i>Registration open</span><span class="wsfree">Free</span></div>
       <p class="kick">Your First Home GTA · Workshop</p>
       <h2 id="wsH" class="serif">Buy your first home <em>with a plan.</em></h2>
       <p class="wslede">A free, plain-language workshop with Ruchi for first-time buyers in Peel and Halton. Bring your questions. Leave knowing your next steps.</p>
@@ -506,7 +518,7 @@ footer a{color:#dde3ec}
     <div class="ticket" id="wsTicket">
       <div class="tk-top"><span class="tk-adm">Admit · Free</span><span class="tk-no">First Home GTA</span></div>
       <dl class="tk-facts">
-        <div><dt>Date</dt><dd>Coming soon</dd></div>
+        <div><dt>Host</dt><dd>Ruchi Bedi, Broker</dd></div>
         <div><dt>Where</dt><dd>To be announced</dd></div>
         <div><dt>Cost</dt><dd>Free</dd></div>
         <div><dt>You leave with</dt><dd>Your own first-home plan</dd></div>
