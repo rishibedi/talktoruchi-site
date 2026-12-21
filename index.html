@@ -43,6 +43,15 @@ body {
 ::-webkit-scrollbar-track { background: var(--navy); }
 ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 4px; }
 
+/* ─── FIRST HOME STRIP ─── */
+.fh-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 22px;padding:22px 48px;background:var(--cream);color:var(--navy);text-decoration:none;border-top:1px solid rgba(201,151,74,0.3);border-bottom:1px solid rgba(201,151,74,0.3);text-align:center}
+.fh-strip .fh-k{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:#7d5810}
+.fh-strip .fh-t{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;line-height:1.2}
+.fh-strip .fh-t b{color:#7d5810}
+.fh-strip .fh-c{background:var(--navy);color:var(--gold2);font-weight:600;font-size:14px;padding:11px 20px;border-radius:6px;white-space:nowrap}
+.fh-strip:hover .fh-c{background:#111f3a}
+@media (max-width:700px){.fh-strip{padding:20px 22px}.fh-strip .fh-t{font-size:20px}}
+
 /* ─── NAV ─── */
 nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 100;
@@ -973,6 +982,7 @@ footer {
     <a href="#areas">Areas</a>
     <a href="/projects">Projects</a>
     <a href="/preconstruction">Pre-Construction</a>
+    <a href="/first-home/">First Home</a>
     <a href="#reviews">Reviews</a>
     <a href="#chat" class="nav-cta">Chat Now ✦</a>
   </div>
@@ -986,6 +996,7 @@ footer {
   <a href="#areas" class="mobile-link">Areas</a>
   <a href="/projects" class="mobile-link">Projects</a>
   <a href="/preconstruction" class="mobile-link">Pre-Construction</a>
+  <a href="/first-home/" class="mobile-link">First Home GTA</a>
   <a href="#reviews" class="mobile-link">Reviews</a>
   <a href="#chat" class="nav-cta mobile-link">Chat Now ✦</a>
 </div>
@@ -1047,6 +1058,13 @@ footer {
     </div>
   </div>
 </div>
+
+<!-- FIRST HOME GTA -->
+<a class="fh-strip" href="/first-home/">
+  <span class="fh-k">New · Your First Home GTA</span>
+  <span class="fh-t">First-time buyer? Eligible buyers can get up to <b>$130,000</b> back in HST on a new home.</span>
+  <span class="fh-c">See homes &amp; your estimate →</span>
+</a>
 
 <!-- MARQUEE -->
 <div class="marquee-section">
@@ -1378,7 +1396,7 @@ footer {
   <div class="footer-inner">
     <div>
       <div class="footer-brand-name">TalktoRuchi.ca</div>
-      <div class="footer-brand-desc">Ruchi Bedi — Sales Representative, Royal LePage Signature Realty. Serving the Greater Toronto Area with 16+ years of expertise, AI-powered tools, and a relentless client-first approach.</div>
+      <div class="footer-brand-desc">Ruchi Bedi — Broker, Royal LePage Signature Realty, Brokerage. Serving the Greater Toronto Area with 16+ years of expertise, AI-powered tools, and a relentless client-first approach.</div>
     </div>
     <div class="footer-col">
       <div class="footer-col-title">Quick Links</div>
@@ -1387,6 +1405,7 @@ footer {
       <a href="#areas">Areas</a>
       <a href="/projects">Projects</a>
       <a href="/preconstruction">Pre-Construction</a>
+      <a href="/first-home/">Your First Home GTA</a>
       <a href="#reviews">Reviews</a>
       <a href="https://ruchibedi.royallepage.ca" target="_blank">View Listings</a>
     </div>

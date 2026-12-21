@@ -94,6 +94,17 @@ a.rc:hover{transform:translateY(-3px)}
 .rc .sm{font-size:14px;color:#4a5568}
 .rc.dark{background:var(--navy);color:var(--warm)}
 .rc.dark .src{color:var(--gold)}.rc.dark .sm{color:#c5cedb}
+.wsb{background:var(--blue);color:var(--navy);padding:clamp(28px,4vw,40px) var(--pad)}
+.wsb .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 40px}
+.wsx{flex:1 1 520px;min-width:0}
+.wsk{display:inline-block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;background:var(--navy);color:var(--gold);padding:6px 12px;border-radius:999px}
+.wsb h2{font-size:clamp(30px,3.4vw,46px);line-height:1.05;margin:12px 0 8px;color:var(--navy)}
+.wsb p{margin:0;max-width:60ch;font-size:16px;line-height:1.55;color:#1c2c4a}
+.wsa{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.wsa .btn{background:var(--navy);color:var(--warm);min-height:52px;padding:14px 26px}
+.wsa .btn:hover{background:#111f3a}
+.wsn{font-size:13px;color:#1c2c4a}
+.wsdone{font-weight:600;font-size:16px;max-width:30ch}
 #thread{background:var(--navy);padding:clamp(70px,9vw,120px) var(--pad) 0}
 #thread .in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:center}
 #thread h2{font-size:clamp(38px,4.4vw,62px);line-height:1;margin:14px 0 12px}
@@ -386,6 +397,7 @@ footer a{color:#dde3ec}
   <ul>
     <li><a href="#homes">New homes</a></li>
     <li><a href="#ruchi">Reviews</a></li>
+    <li><a href="#workshops">Workshop</a></li>
         <li><a href="#relief">HST relief</a></li>
     <li><a href="#journey">The journey</a></li>
   </ul>
@@ -422,6 +434,17 @@ footer a{color:#dde3ec}
     <a class="rc" href="https://g.page/r/ruchibedi" rel="noopener"><span class="src">Google</span><span class="big">50+</span><span class="sm" style="color:var(--navy);font-size:15px">reviews from clients</span><span class="sm">Read them on Google →</span></a>
     <a class="rc" href="https://rankmyagent.com/agent_reviews/ruchi-bedi" rel="noopener"><span class="src">RankMyAgent</span><span class="big">4.99</span><span class="st" role="img" aria-label="5 out of 5 stars">★★★★★</span><span class="sm">25+ verified reviews · Read all →</span></a>
     <a class="rc dark" href="#relief" id="heroPill"><span class="src">Ontario’s extra relief</span><span class="big" id="heroDays">Sign by Mar 31</span><span class="sm" id="heroClock">Agreements signed by March 31, 2027</span></a>
+  </div>
+</section>
+
+<section class="wsb" id="workshops" aria-labelledby="wsH">
+  <div class="in">
+    <div class="wsx">
+      <span class="wsk">Coming soon · Free</span>
+      <h2 id="wsH" class="serif">First-time buyer workshop with Ruchi</h2>
+      <p>Budget, pre-approval, HST relief and how buying a new home works, in plain language. Date and location are being set now. Register and you’ll be the first to get the invite.</p>
+    </div>
+    <div class="wsa" id="wsAct"><button class="btn" type="button" data-workshop>Register for the workshop</button><span class="wsn">No cost. No obligation.</span></div>
   </div>
 </section>
 
@@ -838,12 +861,15 @@ function setLead(l) { lead = l; try { localStorage.setItem(LS, JSON.stringify(l)
 const gate = $('#gate'), gf = $('#gf');
 let gateCtx = null, lastFocus = null;
 const GATE_COPY = {
+  workshop: ['Register for the free workshop', 'The date and location are coming soon. Ruchi will send you the invite first.'],
   estimate: ['Unlock your personal estimate', 'See your likely range right away. Ruchi confirms your exact amount with you.'],
   project: p => [`Unlock ${p} details`, 'See sizes and bedrooms now. Ruchi shares floor plans, deposits and current incentives with you directly.'],
 };
 function openGate(ctx) {
   gateCtx = ctx; lastFocus = document.activeElement;
-  const [h, p] = ctx.type === 'project' ? GATE_COPY.project(ctx.project) : GATE_COPY.estimate;
+  const [h, p] = ctx.type === 'project' ? GATE_COPY.project(ctx.project) : ctx.type === 'workshop' ? GATE_COPY.workshop : GATE_COPY.estimate;
+  $('#gBtn').textContent = ctx.type === 'workshop' ? 'Register' : 'Unlock now';
+  if (lead) { gf.elements.name.value = gf.elements.name.value || lead.name; gf.elements.email.value = gf.elements.email.value || lead.email; }
   $('#gateH').textContent = h; $('#gateP').textContent = p; $('#gErr').textContent = '';
   gate.hidden = false; document.body.style.overflow = 'hidden';
   setTimeout(() => gf.elements.name.focus(), 30);
@@ -861,18 +887,26 @@ gf.addEventListener('submit', async e => {
   const name = gf.elements.name.value.trim(), email = gf.elements.email.value.trim();
   if (!name) { $('#gErr').textContent = 'Please add your name.'; gf.elements.name.focus(); return; }
   if (!/^\S+@\S+\.\S+$/.test(email)) { $('#gErr').textContent = 'Please enter a valid email address.'; gf.elements.email.focus(); return; }
-  const b = $('#gBtn'); b.disabled = true; b.textContent = 'Unlocking…';
+  const b = $('#gBtn'), isW = gateCtx && gateCtx.type === 'workshop'; b.disabled = true; b.textContent = isW ? 'Registering…' : 'Unlocking…';
   const what = gateCtx && gateCtx.type === 'project' ? `${gateCtx.project} details` : 'HST relief estimate';
   const prev = lead; lead = { name, email };
   try {
+    if (isW) {
+      await send(basePayload({ form_type: 'workshop', email_consent: gf.elements.consent_email.checked, sms_consent: false, message: 'Registered for the First Home GTA workshop (date and location to be announced).' }));
+      setLead({ name, email }); closeGate();
+      $('#wsAct').innerHTML = '<p class="wsdone" role="status">You’re registered. Ruchi will send the date and location as soon as they’re set.</p>';
+      if (typeof gtag === 'function') gtag('event', 'generate_lead', { form: 'workshop' });
+      b.disabled = false; return;
+    }
     await send(basePayload({ email_consent: gf.elements.consent_email.checked, sms_consent: false, project: gateCtx && gateCtx.project || '',
       message: `Unlocked ${what} on the First Home GTA page.` + (gateCtx && gateCtx.type === 'estimate' ? ` Estimator inputs: ${money(S.price)}, first-time ${S.ftb}, agreement window ${S.when}, primary residence ${S.prim}. Internal estimate (not shown to the buyer): ${money(calc().total)}; buyer sees the range ${relRange(calc().total)}.` : '') }));
     setLead({ name, email }); closeGate();
     if (typeof gtag === 'function') gtag('event', 'generate_lead', { form: 'unlock', what });
     if (gateCtx && gateCtx.type === 'estimate') $('#res').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
-  } catch { lead = prev; $('#gErr').textContent = 'We couldn’t unlock that just now. Please try again, or call Ruchi at 416-910-3726.'; }
-  b.disabled = false; b.textContent = 'Unlock now';
+  } catch { lead = prev; $('#gErr').textContent = isW ? 'We couldn’t register you just now. Please try again, or call Ruchi at 416-910-3726.' : 'We couldn’t unlock that just now. Please try again, or call Ruchi at 416-910-3726.'; }
+  b.disabled = false; b.textContent = isW ? 'Register' : 'Unlock now';
 });
+document.addEventListener('click', e => { if (e.target.closest('[data-workshop]')) { e.preventDefault(); openGate({ type:'workshop' }); } });
 document.addEventListener('click', e => { const u = e.target.closest('[data-unlock]'); if (!u) return; e.preventDefault();
   openGate(u.dataset.unlock === 'estimate' ? { type:'estimate' } : { type:'project', project: u.dataset.unlock }); });
 
