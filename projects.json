@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-23",
   "projects": [
     {
       "slug": "reva-westfield",
@@ -459,7 +459,7 @@
       "address": "Hwy 7 & Bur Oak Ave",
       "city": "Markham",
       "region": "GTA",
-      "status": "coming_soon",
+      "status": "now_selling",
       "price_from": "$799,900",
       "price_to": "$1,009,900",
       "deposit": "$30,000 initial deposit, $30,000 in 30 days, $30,000 in 90 days, $30,000 in 120 days ($120,000 total)",
@@ -472,7 +472,7 @@
       "phase": "Coming Soon",
       "vip_available": true,
       "dify_kb_id": "4d01ef46-6fc4-40d7-9f0f-c9d5488ee2cd",
-      "lifecycle_stage": 1,
+      "lifecycle_stage": 3,
       "sales_contact": "Ruchi Bedi",
       "sales_email": "ruchi@ruchibedi.com",
       "sales_phone": "416-910-3726",
@@ -480,7 +480,10 @@
       "tags": [
         "Lindvest Properties (Cornell Buroak) Limited",
         "Markham"
-      ]
+      ],
+      "status_checked": "2026-12-23",
+      "status_note": "The builder's site and listing sources indicate homes are currently selling as of December 2026.",
+      "status_source": "lindvest.com"
     }
   ]
 }
