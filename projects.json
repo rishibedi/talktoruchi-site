@@ -520,36 +520,6 @@
       "status_source": "republicdevelopments.com"
     },
     {
-      "slug": "lakeview-village",
-      "name": "Lakeview Village",
-      "subtitle": "New Development",
-      "builder": "TBA",
-      "address": "TBA",
-      "city": "GTA",
-      "region": "GTA",
-      "status": "coming_soon",
-      "price_from": "TBA",
-      "price_to": null,
-      "deposit": "TBA",
-      "deposit_note": null,
-      "sqft_from": null,
-      "sqft_to": null,
-      "bedrooms": "TBA",
-      "incentives": [],
-      "common_fees_from": null,
-      "phase": "Coming Soon",
-      "vip_available": true,
-      "dify_kb_id": "0d0615b9-9645-4bc8-8191-7c58935f980d",
-      "lifecycle_stage": 1,
-      "sales_contact": "Ruchi Bedi",
-      "sales_email": "ruchi@ruchibedi.com",
-      "sales_phone": "416-910-3726",
-      "office_hours": "TBA",
-      "tags": [
-        "GTA"
-      ]
-    },
-    {
       "slug": "creekside-milton",
       "name": "Creekside Milton",
       "subtitle": "New Development",
