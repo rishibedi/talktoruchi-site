@@ -578,6 +578,36 @@
       "tags": [
         "GTA"
       ]
+    },
+    {
+      "slug": "101-spadina",
+      "name": "101 Spadina",
+      "subtitle": "New Development",
+      "builder": "TBA",
+      "address": "101 Spadina",
+      "city": "GTA",
+      "region": "GTA",
+      "status": "pre_release",
+      "price_from": "TBA",
+      "price_to": null,
+      "deposit": "TBA",
+      "deposit_note": null,
+      "sqft_from": null,
+      "sqft_to": null,
+      "bedrooms": "TBA",
+      "incentives": [],
+      "common_fees_from": null,
+      "phase": "Pre-release",
+      "vip_available": true,
+      "dify_kb_id": "1b1ef8d8-65c6-4e1a-8561-4381822b74d3",
+      "lifecycle_stage": 1,
+      "sales_contact": "Ruchi Bedi",
+      "sales_email": "ruchi@ruchibedi.com",
+      "sales_phone": "416-910-3726",
+      "office_hours": "TBA",
+      "tags": [
+        "GTA"
+      ]
     }
   ]
 }
