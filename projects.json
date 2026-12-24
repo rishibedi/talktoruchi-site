@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "projects": [
     {
       "slug": "reva-westfield",
@@ -484,6 +484,40 @@
       "status_checked": "2026-12-23",
       "status_note": "The builder's site and listing sources indicate homes are currently selling as of December 2026.",
       "status_source": "lindvest.com"
+    },
+    {
+      "slug": "bellwoods-house-condos",
+      "name": "Bellwoods House Condos",
+      "subtitle": "Condo and Townhouse",
+      "builder": "Republic Developments",
+      "address": "111 Strachan Avenue, Toronto, ON M6J 2S7",
+      "city": "Toronto",
+      "region": "GTA",
+      "status": "now_selling",
+      "price_from": "$590,990",
+      "price_to": "$1,845,990",
+      "deposit": "TBA",
+      "deposit_note": null,
+      "sqft_from": 376,
+      "sqft_to": 1280,
+      "bedrooms": "1 - 3",
+      "incentives": [],
+      "common_fees_from": null,
+      "phase": "Occupancy 2030",
+      "vip_available": true,
+      "dify_kb_id": "1eb35832-0b04-4ff1-b72c-0c90a5b47e62",
+      "lifecycle_stage": 3,
+      "sales_contact": "Ruchi Bedi",
+      "sales_email": "ruchi@ruchibedi.com",
+      "sales_phone": "416-910-3726",
+      "office_hours": "Contact Ruchi directly to book",
+      "tags": [
+        "Republic Developments",
+        "Toronto"
+      ],
+      "status_checked": "2026-12-24",
+      "status_note": "Found online when approved in Slack; confirm with the builder.",
+      "status_source": "republicdevelopments.com"
     }
   ]
 }
