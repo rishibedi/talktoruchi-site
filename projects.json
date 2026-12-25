@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "projects": [
     {
       "slug": "reva-westfield",
@@ -547,6 +547,37 @@
       "office_hours": "TBA",
       "tags": [
         "GTA"
+      ]
+    },
+    {
+      "slug": "the-aston-residences",
+      "name": "The Aston Residences",
+      "subtitle": "New Development",
+      "builder": "Montcrest Asset Management",
+      "address": "3200 Yonge Street, Toronto",
+      "city": "ON (Yonge & Woburn Avenue)",
+      "region": "GTA",
+      "status": "pre_release",
+      "price_from": "TBA",
+      "price_to": null,
+      "deposit": "5% on signing; 5% in 90 days; 5% in 180 days; 5% in 360 days; 5% on occupancy",
+      "deposit_note": null,
+      "sqft_from": null,
+      "sqft_to": null,
+      "bedrooms": "TBA",
+      "incentives": [],
+      "common_fees_from": null,
+      "phase": "Pre-release",
+      "vip_available": true,
+      "dify_kb_id": "7a9dc0e3-7ddb-4cae-aa13-a4f401ceac53",
+      "lifecycle_stage": 1,
+      "sales_contact": "Ruchi Bedi",
+      "sales_email": "ruchi@ruchibedi.com",
+      "sales_phone": "416-910-3726",
+      "office_hours": "TBA",
+      "tags": [
+        "Montcrest Asset Management",
+        "ON (Yonge & Woburn Avenue)"
       ]
     }
   ]
