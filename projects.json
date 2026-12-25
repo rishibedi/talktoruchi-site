@@ -579,6 +579,36 @@
         "Montcrest Asset Management",
         "ON (Yonge & Woburn Avenue)"
       ]
+    },
+    {
+      "slug": "south-forest-hill",
+      "name": "South Forest Hill",
+      "subtitle": "New Development",
+      "builder": "TBA",
+      "address": "TBA",
+      "city": "GTA",
+      "region": "GTA",
+      "status": "pre_release",
+      "price_from": "TBA",
+      "price_to": null,
+      "deposit": "TBA",
+      "deposit_note": null,
+      "sqft_from": null,
+      "sqft_to": null,
+      "bedrooms": "TBA",
+      "incentives": [],
+      "common_fees_from": null,
+      "phase": "Pre-release",
+      "vip_available": true,
+      "dify_kb_id": "1783485a-b53a-4832-b367-707196e50fe4",
+      "lifecycle_stage": 1,
+      "sales_contact": "Ruchi Bedi",
+      "sales_email": "ruchi@ruchibedi.com",
+      "sales_phone": "416-910-3726",
+      "office_hours": "TBA",
+      "tags": [
+        "GTA"
+      ]
     }
   ]
 }
